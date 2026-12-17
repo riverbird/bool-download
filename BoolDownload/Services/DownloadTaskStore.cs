@@ -22,8 +22,6 @@ public sealed class SavedDownloadTask
 
 public static class DownloadTaskStore
 {
-    private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
-
     public static string FilePath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
         "BoolDownload",
@@ -35,7 +33,7 @@ public static class DownloadTaskStore
         {
             if (!File.Exists(FilePath)) return new List<SavedDownloadTask>();
             var json = File.ReadAllText(FilePath);
-            return JsonSerializer.Deserialize<List<SavedDownloadTask>>(json, Options)
+            return JsonSerializer.Deserialize<List<SavedDownloadTask>>(json, AppJsonContext.Default.ListSavedDownloadTask)
                    ?? new List<SavedDownloadTask>();
         }
         catch
@@ -51,7 +49,7 @@ public static class DownloadTaskStore
             var directory = Path.GetDirectoryName(FilePath);
             if (!string.IsNullOrEmpty(directory))
                 Directory.CreateDirectory(directory);
-            File.WriteAllText(FilePath, JsonSerializer.Serialize(tasks, Options));
+            File.WriteAllText(FilePath, JsonSerializer.Serialize(tasks, AppJsonContext.Default.ListSavedDownloadTask));
         }
         catch
         {

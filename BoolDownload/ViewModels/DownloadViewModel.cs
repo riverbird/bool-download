@@ -85,6 +85,9 @@ public partial class DownloadViewModel : ViewModelBase
 
     [ObservableProperty] public partial DownloadItem? SelectedItem { get; set; }
 
+    /// <summary>当前选中的是否为“已完成”列表（用于切换右击菜单布局）。</summary>
+    [ObservableProperty] public partial bool IsCompletedList { get; set; }
+
     [ObservableProperty] public partial string UploadSpeed { get; set; } = FormatSpeed(0);
 
     [ObservableProperty] public partial string DownloadSpeed { get; set; } = FormatSpeed(0);
@@ -109,7 +112,11 @@ public partial class DownloadViewModel : ViewModelBase
             item.RefreshStatusLabel();
     }
 
-    partial void OnSelectedStatusChanged(StatusItem? value) => Refresh();
+    partial void OnSelectedStatusChanged(StatusItem? value)
+    {
+        IsCompletedList = value?.Name == "已完成";
+        Refresh();
+    }
 
     partial void OnSelectedItemChanged(DownloadItem? value) => RefreshCommandStates();
 

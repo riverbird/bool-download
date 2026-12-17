@@ -3,9 +3,21 @@
         <OutputType>WinExe</OutputType>
         <!--If you are willing to use platform-specific APIs, use conditional compilation.
         See https://docs.avaloniaui.net/docs/guides/platforms/platform-specific-code/dotnet for more details.-->
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
+        <!-- 核心开关：启用 Native AOT 发布 -->
+        <PublishAot>true</PublishAot>
+        <!-- 确保项目中的类库也具备 AOT 兼容性 -->
+        <IsAotCompatible>true</IsAotCompatible>
+        <!-- Avalonia 特定配置：Avalonia 12.0 之前用于无障碍 API，建议设为 false -->
+        <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+        <!-- 强烈建议开启编译时绑定，避免运行时反射导致的 AOT 异常 -->
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
         <ApplicationIcon>../BoolDownload/Assets/avalonia-logo.ico</ApplicationIcon>
         <Nullable>enable</Nullable>
+        <Version>1.5.0</Version>
+        <!-- 第三方库(Avalonia.Controls.DataGrid、Mono.Nat)自带的裁剪/AOT 汇总警告，
+             源码不在本项目内无法修复；本项目的 IL2026/IL3050 已通过源生成 JSON 与显式 ViewLocator 消除。 -->
+        <NoWarn>$(NoWarn);IL2104;IL3053</NoWarn>
     </PropertyGroup>
 
     <PropertyGroup>

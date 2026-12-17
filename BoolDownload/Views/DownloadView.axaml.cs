@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -105,9 +106,7 @@ public partial class DownloadView : ContentPage
         UpdateInfo? updateInfo;
         try
         {
-            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
-            var json = await http.GetStringAsync("http://download.10qu.com.cn/bool-download/update.json");
-            updateInfo = JsonSerializer.Deserialize<UpdateInfo>(json);
+            updateInfo = await FetchUpdateInfoAsync();
         }
         catch (Exception ex)
         {
@@ -143,6 +142,47 @@ public partial class DownloadView : ContentPage
         }
 
         await ShowUpdateDialog(updateInfo, downloadKey, platformInfo);
+    }
+
+    /// <summary>更新信息地址：官方 HTTP 地址优先，Gitee 仓库的 HTTPS 副本作为回退。</summary>
+    private static readonly string[] UpdateInfoUrls =
+    {
+        "http://download.10qu.com.cn/bool-download/update.json",
+        "https://gitee.com/riverbird/bool-download/raw/master/scripts/update.json",
+    };
+
+    /// <summary>
+    /// 获取更新信息：依次尝试各地址，并分别尝试“使用系统代理”与“直连”两种方式，
+    /// 任一组合成功即返回。全部失败时抛出汇总异常，便于定位具体的网络故障点。
+    /// </summary>
+    private static async Task<UpdateInfo?> FetchUpdateInfoAsync()
+    {
+        var failures = new List<string>();
+
+        foreach (var url in UpdateInfoUrls)
+        {
+            foreach (var useProxy in new[] { true, false })
+            {
+                try
+                {
+                    using var handler = new HttpClientHandler { UseProxy = useProxy };
+                    using var http = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(15) };
+                    var json = await http.GetStringAsync(url);
+                    // 服务器返回的内容带 BOM，GetStringAsync 在部分环境下会保留，显式去除。
+                    var info = JsonSerializer.Deserialize<UpdateInfo>(json.TrimStart('\uFEFF'), BoolDownload.Services.AppJsonContext.Default.UpdateInfo);
+                    return info;
+                }
+                catch (Exception ex)
+                {
+                    var detail = ex is HttpRequestException && ex.InnerException is not null
+                        ? ex.InnerException.Message
+                        : ex.Message;
+                    failures.Add($"{(useProxy ? "代理" : "直连")} {url} => {detail}");
+                }
+            }
+        }
+
+        throw new InvalidOperationException(string.Join(" | ", failures));
     }
 
     private static string? GetPlatformDownloadKey()

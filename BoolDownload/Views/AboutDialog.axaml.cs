@@ -25,7 +25,7 @@ public partial class AboutDialog : Window
         LicenseText.Text = "LGPL-3.0 license";
         EngineText.Text = "Xunlei Open Download SDK";
 
-        OsText.Text = $"{RuntimeInformation.OSDescription}";
+        OsText.Text = GetOsDescription();
         RuntimeText.Text = RuntimeInformation.FrameworkDescription;
         ArchitectureText.Text = $"{RuntimeInformation.ProcessArchitecture} ({RuntimeInformation.OSArchitecture})";
         BaseDirectoryText.Text = AppContext.BaseDirectory;
@@ -129,6 +129,23 @@ public partial class AboutDialog : Window
         "- Added the \"New download\" dialog with link, file name, save location and max connections.\n" +
         "- Integrated the Xunlei Open Download SDK for creating, starting, pausing, deleting and polling tasks.\n" +
         "- The sidebar categories filter downloads by status.\n";
+
+    /// <summary>
+    /// 获取用于展示的操作系统名称。Windows 11 与 Windows 10 共享内核版本号 10.0，
+    /// RuntimeInformation.OSDescription 会把 Windows 11 也显示成 Windows 10，
+    /// 因此按内部版本号区分（Windows 11 从 22000 起）。
+    /// </summary>
+    private static string GetOsDescription()
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            var v = Environment.OSVersion.Version;
+            var name = v.Major == 10 && v.Build >= 22000 ? "Windows 11" : "Windows 10";
+            return $"{name} ({v.Major}.{v.Minor}.{v.Build})";
+        }
+
+        return RuntimeInformation.OSDescription;
+    }
 
     private static string GetPackageVersion(Assembly assembly)
     {

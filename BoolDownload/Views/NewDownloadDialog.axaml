@@ -9,6 +9,8 @@
         SizeToContent="Height"
         WindowStartupLocation="CenterOwner"
         CanResize="False"
+        CanMinimize="False"
+        CanMaximize="False"
         Background="{DynamicResource DialogBackgroundBrush}">
     <Design.DataContext>
         <vm:NewDownloadViewModel />
@@ -38,7 +40,9 @@
         <StackPanel Spacing="6">
             <TextBlock Classes="caption" Text="{DynamicResource Loc_Field_SavePath}" />
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                <ComboBox ItemsSource="{Binding Folders}"
+                <ComboBox Grid.Column="0"
+                          HorizontalAlignment="Stretch"
+                          ItemsSource="{Binding Folders}"
                           SelectedItem="{Binding SelectedFolder}" />
                 <Button Grid.Column="1"
                         Classes="secondary"

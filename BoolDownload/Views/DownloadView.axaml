@@ -258,6 +258,7 @@
                               AutoGenerateColumns="False"
                               IsReadOnly="True"
                               CanUserSortColumns="True"
+                              CanUserResizeColumns="True"
                               SelectionMode="Single"
                               RowHeight="40"
                               ColumnHeaderHeight="36"
@@ -269,18 +270,47 @@
                               VerticalScrollBarVisibility="Visible">
                         <DataGrid.ContextFlyout>
                             <MenuFlyout>
-                                <MenuItem Header="{DynamicResource Loc_Tb_Delete}" Command="{Binding MoveToTrashCommand}" />
-                                <MenuItem Header="{DynamicResource Loc_Ctx_DeleteAndFiles}" Command="{Binding DeleteCommand}" />
-                                <Separator />
-                                <MenuItem Header="{DynamicResource Loc_Ctx_OpenFile}" Command="{Binding OpenFileCommand}" />
-                                <MenuItem Header="{DynamicResource Loc_Ctx_OpenFolder}" Command="{Binding OpenSaveFolderCommand}" />
-                                <Separator />
-                                <MenuItem Header="{DynamicResource Loc_Tb_Start}" Command="{Binding StartCommand}" />
-                                <MenuItem Header="{DynamicResource Loc_Tb_Pause}" Command="{Binding PauseCommand}" />
-                                <MenuItem Header="{DynamicResource Loc_Ctx_Redownload}" Command="{Binding RedownloadCommand}" />
-                                <Separator />
-                                <MenuItem Header="{DynamicResource Loc_Ctx_CopyLink}" Command="{Binding CopyLinkCommand}" />
-                                <MenuItem Header="{DynamicResource Loc_Tb_Properties}" Command="{Binding PropertiesCommand}" />
+                                <!-- 已完成列表：打开、打开文件夹、分割线、删除、删除条目及文件，以及重新下载、复制链接、属性 -->
+                                <MenuItem Header="{DynamicResource Loc_Ctx_OpenFile}" Command="{Binding OpenFileCommand}"
+                                          IsVisible="{Binding IsCompletedList}" />
+                                <MenuItem Header="{DynamicResource Loc_Ctx_OpenFolder}" Command="{Binding OpenSaveFolderCommand}"
+                                          IsVisible="{Binding IsCompletedList}" />
+                                <Separator IsVisible="{Binding IsCompletedList}" />
+                                <MenuItem Header="{DynamicResource Loc_Tb_Delete}" Command="{Binding MoveToTrashCommand}"
+                                          IsVisible="{Binding IsCompletedList}" />
+                                <MenuItem Header="{DynamicResource Loc_Ctx_DeleteAndFiles}" Command="{Binding DeleteCommand}"
+                                          IsVisible="{Binding IsCompletedList}" />
+                                <Separator IsVisible="{Binding IsCompletedList}" />
+                                <MenuItem Header="{DynamicResource Loc_Ctx_Redownload}" Command="{Binding RedownloadCommand}"
+                                          IsVisible="{Binding IsCompletedList}" />
+                                <MenuItem Header="{DynamicResource Loc_Ctx_CopyLink}" Command="{Binding CopyLinkCommand}"
+                                          IsVisible="{Binding IsCompletedList}" />
+                                <Separator IsVisible="{Binding IsCompletedList}" />
+                                <MenuItem Header="{DynamicResource Loc_Tb_Properties}" Command="{Binding PropertiesCommand}"
+                                          IsVisible="{Binding IsCompletedList}" />
+
+                                <!-- 下载中/回收站列表：保留完整菜单 -->
+                                <MenuItem Header="{DynamicResource Loc_Tb_Delete}" Command="{Binding MoveToTrashCommand}"
+                                          IsVisible="{Binding !IsCompletedList}" />
+                                <MenuItem Header="{DynamicResource Loc_Ctx_DeleteAndFiles}" Command="{Binding DeleteCommand}"
+                                          IsVisible="{Binding !IsCompletedList}" />
+                                <Separator IsVisible="{Binding !IsCompletedList}" />
+                                <MenuItem Header="{DynamicResource Loc_Ctx_OpenFile}" Command="{Binding OpenFileCommand}"
+                                          IsVisible="{Binding !IsCompletedList}" />
+                                <MenuItem Header="{DynamicResource Loc_Ctx_OpenFolder}" Command="{Binding OpenSaveFolderCommand}"
+                                          IsVisible="{Binding !IsCompletedList}" />
+                                <Separator IsVisible="{Binding !IsCompletedList}" />
+                                <MenuItem Header="{DynamicResource Loc_Tb_Start}" Command="{Binding StartCommand}"
+                                          IsVisible="{Binding !IsCompletedList}" />
+                                <MenuItem Header="{DynamicResource Loc_Tb_Pause}" Command="{Binding PauseCommand}"
+                                          IsVisible="{Binding !IsCompletedList}" />
+                                <MenuItem Header="{DynamicResource Loc_Ctx_Redownload}" Command="{Binding RedownloadCommand}"
+                                          IsVisible="{Binding !IsCompletedList}" />
+                                <Separator IsVisible="{Binding !IsCompletedList}" />
+                                <MenuItem Header="{DynamicResource Loc_Ctx_CopyLink}" Command="{Binding CopyLinkCommand}"
+                                          IsVisible="{Binding !IsCompletedList}" />
+                                <MenuItem Header="{DynamicResource Loc_Tb_Properties}" Command="{Binding PropertiesCommand}"
+                                          IsVisible="{Binding !IsCompletedList}" />
                             </MenuFlyout>
                         </DataGrid.ContextFlyout>
                         <DataGrid.Columns>

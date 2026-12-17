@@ -11,8 +11,6 @@ namespace BoolDownload.Services;
 /// </summary>
 public static class FolderStore
 {
-    private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
-
     public static string FilePath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
         "BoolDownload",
@@ -24,7 +22,7 @@ public static class FolderStore
         {
             if (!File.Exists(FilePath)) return new List<string>();
             var json = File.ReadAllText(FilePath);
-            return JsonSerializer.Deserialize<List<string>>(json, Options)
+            return JsonSerializer.Deserialize<List<string>>(json, AppJsonContext.Default.ListString)
                    ?? new List<string>();
         }
         catch
@@ -40,7 +38,7 @@ public static class FolderStore
             var directory = Path.GetDirectoryName(FilePath);
             if (!string.IsNullOrEmpty(directory))
                 Directory.CreateDirectory(directory);
-            File.WriteAllText(FilePath, JsonSerializer.Serialize(folders, Options));
+            File.WriteAllText(FilePath, JsonSerializer.Serialize(folders, AppJsonContext.Default.ListString));
         }
         catch
         {
