@@ -12,6 +12,8 @@ public partial class App : Application
 {
     public override void Initialize()
     {
+        // 安装全局 Serilog 管道：下载引擎写入的日志由下载日志组件按任务展示。
+        DownloadLog.Initialize();
         AvaloniaXamlLoader.Load(this);
 #if DEBUG
         this.AttachDeveloperTools();

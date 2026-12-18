@@ -19,7 +19,10 @@ public sealed class DownloaderDownload : IDisposable
     private readonly object _sync = new();
     private readonly IDownload _download;
     private readonly string _filePath;
+    private readonly string _fileName;
     private readonly string _packagePath;
+    private readonly DownloadTaskLogger? _log;
+    private readonly DownloadProgressLog _progressLog;
     private Task? _runTask;
     private long _lastReportUtc;
     private bool _deleting;
@@ -43,14 +46,23 @@ public sealed class DownloaderDownload : IDisposable
     /// <summary>结束事件：完成 / 暂停 / 失败（后台线程触发）。</summary>
     public event EventHandler? Completed;
 
-    public DownloaderDownload(string url, string directory, string fileName, int segmentCount)
+    /// <summary>该任务的日志入口（供界面在“完成后”补记日志）。</summary>
+    public DownloadTaskLogger? TaskLog { get; }
+
+    public DownloaderDownload(string url, string directory, string fileName, int segmentCount, DownloadTaskLogger? taskLog = null)
     {
+        TaskLog = taskLog;
+        _log = taskLog;
+        _progressLog = new DownloadProgressLog(taskLog);
+        _fileName = fileName;
         _filePath = Path.Combine(directory, fileName);
         _packagePath = _filePath + ".download";
 
         var config = new DownloadConfiguration
         {
+            // 分块数跟随“最大连接数”；并行块数需同步设置，否则库只用单块工作线程。
             ChunkCount = Math.Clamp(segmentCount, 1, 128),
+            ParallelCount = Math.Clamp(segmentCount, 1, 64),
             ParallelDownload = true,
             // 注意：不能开启 RangeDownload = true。
             // Downloader 库在 RangeDownload=true 且服务端探测（Range: bytes=0-0）未返回
@@ -60,8 +72,14 @@ public sealed class DownloaderDownload : IDisposable
             // 不支持 Range 时库内部自动降级为单连接下载（与 HttpClient 引擎行为一致）。
             RangeDownload = false,
             EnableAutoResumeDownload = true,
-            MaxTryAgainOnFailure = 3,
-            BufferBlockSize = 81920, // 80 KB
+            // 弱网下偶发断流更常见，适度提高重试次数，减少整任务失败。
+            MaxTryAgainOnFailure = 10,
+            // 分块过小会放大连接与调度开销；小文件仍按单块处理。
+            MinimumChunkSize = 1024 * 1024,
+            // 256 KB 缓冲减少读写系统调用次数，提升吞吐。
+            BufferBlockSize = 256 * 1024,
+            // 内存缓冲上限，允许更多分块同时在内存中流转。
+            MaximumMemoryBufferBytes = 64 * 1024 * 1024,
             // 默认 BlockTimeout 仅 5 秒，慢速/不稳定网络下单次读流超过 5s 就会
             // TaskCanceledException，重试 3 次后下载失败；放宽到 60 秒更稳健。
             BlockTimeout = 60000,
@@ -108,7 +126,10 @@ public sealed class DownloaderDownload : IDisposable
         // Downloader 暂停时不会触发 DownloadFileCompleted，这里主动上报，
         // 由调用方（ViewModel）将任务状态更新为“已暂停”。
         if (shouldReport)
+        {
+            _log?.Info("Pause", "Loc_Log_Pause");
             Completed?.Invoke(this, EventArgs.Empty);
+        }
     }
 
     /// <summary>从暂停状态恢复下载。</summary>
@@ -123,19 +144,22 @@ public sealed class DownloaderDownload : IDisposable
         try { _download.Resume(); } catch { }
     }
 
-    /// <summary>取消下载并删除相关文件。</summary>
-    public async Task DeleteAsync(bool deleteFile)
+    /// <summary>停止下载并等待后台线程退出（保留 .download 包文件，便于随后续传或重下）。</summary>
+    public async Task StopAsync()
     {
-        _deleting = true;
-
         // Stop() 内部会同步等待取消完成，放到线程池执行避免阻塞 UI 线程。
         try { await Task.Run(() => _download.Stop()); } catch { }
 
         var task = _runTask;
-        if (task is not null)
-        {
-            try { await task; } catch { }
-        }
+        if (task is null) return;
+        try { await task; } catch { }
+    }
+
+    /// <summary>取消下载并删除相关文件。</summary>
+    public async Task DeleteAsync(bool deleteFile)
+    {
+        _deleting = true;
+        await StopAsync();
 
         try { if (File.Exists(_packagePath)) File.Delete(_packagePath); } catch { }
 
@@ -169,6 +193,9 @@ public sealed class DownloaderDownload : IDisposable
             if (!string.IsNullOrEmpty(directory))
                 Directory.CreateDirectory(directory);
 
+            _log?.Info("Start", "Loc_Log_Start", _fileName);
+            _progressLog.Reset();
+
             // DownloadBuilder 流程下 StartAsync() 直接写文件，返回的是 Stream.Null，
             // 无需（也不应）消费返回的流。
             await _download.StartAsync();
@@ -194,6 +221,8 @@ public sealed class DownloaderDownload : IDisposable
         if (now - _lastReportUtc < TimeSpan.FromMilliseconds(200).Ticks) return;
         _lastReportUtc = now;
 
+        _progressLog.Report(DownloadedBytes, TotalBytes, (long)e.BytesPerSecondSpeed);
+
         ProgressChanged?.Invoke(this, new NativeDownloadProgress(
             DownloadedBytes,
             TotalBytes,
@@ -216,10 +245,13 @@ public sealed class DownloaderDownload : IDisposable
             {
                 Error = e.Error.Message;
                 State = NativeDownloadState.Failed;
+                _log?.Failure("Failed", e.Error, "Loc_Log_Failed");
             }
             else
             {
                 State = NativeDownloadState.Completed;
+                _log?.Info("Complete", "Loc_Log_Completed",
+                    _filePath, ByteFormatter.FormatBytes((ulong)Math.Max(0, TotalBytes)));
             }
         }
 

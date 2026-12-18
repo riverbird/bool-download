@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -15,6 +16,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Threading;
 using BoolDownload.Models;
 using BoolDownload.Services;
 using BoolDownload.ViewModels;
@@ -25,6 +27,7 @@ public partial class DownloadView : ContentPage
 {
     private DownloadViewModel? _viewModel;
     private DataGridColumn? _speedColumn;
+    private DownloadTaskLog? _boundLog;
 
     /// <summary>“速度”列在 DownloadGrid.Columns 中的下标。</summary>
     private const int SpeedColumnIndex = 5;
@@ -33,6 +36,19 @@ public partial class DownloadView : ContentPage
     {
         InitializeComponent();
         DataContextChanged += OnDataContextChanged;
+
+        // 以表格的实际选中为准同步视图模型：列表重建后 DataGrid 会重置选中，
+        // 若不回写，日志面板会停留在旧任务或空白。
+        DownloadGrid.SelectionChanged += OnGridSelectionChanged;
+        ContentGrid.SizeChanged += OnContentGridSizeChanged;
+    }
+
+    private void OnGridSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        // 用户点选：以表格为准同步视图模型（切换到该任务的日志）。
+        var selected = DownloadGrid.SelectedItem as DownloadItem;
+        if (selected is not null && _viewModel is not null && !ReferenceEquals(_viewModel.SelectedItem, selected))
+            _viewModel.SelectedItem = selected;
     }
 
     private void OnDataContextChanged(object? sender, EventArgs e)
@@ -42,7 +58,11 @@ public partial class DownloadView : ContentPage
 
         _viewModel = DataContext as DownloadViewModel;
         if (_viewModel is not null)
+        {
             _viewModel.PropertyChanged += OnViewModelPropertyChanged;
+
+            UpdateSplitterVisibility();
+        }
 
         UpdateSpeedColumnVisibility();
     }
@@ -51,6 +71,135 @@ public partial class DownloadView : ContentPage
     {
         if (e.PropertyName == nameof(DownloadViewModel.SelectedStatus))
             UpdateSpeedColumnVisibility();
+        else if (e.PropertyName == nameof(DownloadViewModel.SelectedItem) ||
+                 e.PropertyName == nameof(DownloadViewModel.FilteredItems))
+            SyncGridSelection();
+        else if (e.PropertyName == nameof(DownloadViewModel.IsLogExpanded))
+            UpdateSplitterVisibility();
+        else if (e.PropertyName == nameof(DownloadViewModel.SelectedTaskLog))
+            BindLogList();
+    }
+
+    /// <summary>窗口尺寸变化时按记录的比例重算日志高度，保持列表与日志的相对大小。</summary>
+    private void OnContentGridSizeChanged(object? sender, SizeChangedEventArgs e)
+    {
+        if (_viewModel?.IsLogExpanded == true && _viewModel.LogPanelRatio > 0)
+            ApplyLogPanelHeight();
+    }
+
+    /// <summary>拖放条仅在日志展开时显示；展开后恢复上次拖动的比例。</summary>
+    private void UpdateSplitterVisibility()
+    {
+        var expanded = _viewModel?.IsLogExpanded == true;
+        LogSplitter.IsVisible = expanded;
+
+        if (expanded)
+            ApplyLogPanelHeight();
+        else
+            LogPanel.ClearValue(Layoutable.HeightProperty);
+    }
+
+    /// <summary>按记录的比例设置日志面板高度（0 表示交给默认布局）。</summary>
+    private void ApplyLogPanelHeight()
+    {
+        var ratio = _viewModel?.LogPanelRatio ?? 0;
+        var available = ContentGrid.Bounds.Height;
+        if (ratio <= 0 || available <= 0)
+        {
+            LogPanel.ClearValue(Layoutable.HeightProperty);
+            return;
+        }
+
+        LogPanel.Height = Math.Clamp(available * ratio, MinLogPanelHeight, Math.Max(MinLogPanelHeight, available - MinGridHeight));
+    }
+
+    /// <summary>最小日志面板高度，保证标题栏与至少几行日志可见。</summary>
+    private const double MinLogPanelHeight = 120;
+
+    /// <summary>任务列表最少保留的高度，避免被拖到不可见。</summary>
+    private const double MinGridHeight = 96;
+
+    private bool _splitterDragging;
+    private double _dragStartY;
+    private double _dragStartHeight;
+
+    private void OnSplitterPointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
+        if (_viewModel?.IsLogExpanded != true) return;
+
+        _splitterDragging = true;
+        _dragStartY = e.GetPosition(this).Y;
+        _dragStartHeight = LogPanel.Bounds.Height > 0 ? LogPanel.Bounds.Height : MinLogPanelHeight;
+        e.Pointer.Capture(sender as IInputElement);
+        e.Handled = true;
+    }
+
+    private void OnSplitterPointerMoved(object? sender, PointerEventArgs e)
+    {
+        if (!_splitterDragging) return;
+
+        // 向上拖动（Y 变小）→ 日志更高；向下拖动 → 日志更矮。
+        var delta = _dragStartY - e.GetPosition(this).Y;
+        var available = ContentGrid.Bounds.Height;
+        if (available <= 0) return;
+
+        var maxHeight = Math.Max(MinLogPanelHeight, available - MinGridHeight);
+        var height = Math.Clamp(_dragStartHeight + delta, MinLogPanelHeight, maxHeight);
+
+        LogPanel.Height = height;
+        _viewModel?.SetLogPanelRatio(height / available);
+        e.Handled = true;
+    }
+
+    private void OnSplitterPointerReleased(object? sender, PointerReleasedEventArgs e) => EndSplitterDrag(e.Pointer);
+
+    private void OnSplitterCaptureLost(object? sender, PointerCaptureLostEventArgs e) => EndSplitterDrag(null);
+
+    private void EndSplitterDrag(IPointer? pointer)
+    {
+        if (!_splitterDragging) return;
+        _splitterDragging = false;
+        pointer?.Capture(null);
+        _viewModel?.Save();
+    }
+
+    /// <summary>让表格选中与视图模型保持一致（列表重建后表格会丢失选中）。</summary>
+    private void SyncGridSelection()
+    {
+        if (_viewModel?.SelectedItem is not { } target) return;
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (_viewModel.FilteredItems.Contains(target) && !ReferenceEquals(DownloadGrid.SelectedItem, target))
+                DownloadGrid.SelectedItem = target;
+        }, DispatcherPriority.Background);
+    }
+
+    /// <summary>任务切换后重新挂接日志列表（新日志到达时自动滚动到底部）。</summary>
+    private void BindLogList()
+    {
+        if (_boundLog is not null)
+            _boundLog.Entries.CollectionChanged -= OnLogEntriesChanged;
+
+        _boundLog = _viewModel?.SelectedTaskLog;
+        if (_boundLog is not null)
+            _boundLog.Entries.CollectionChanged += OnLogEntriesChanged;
+
+        ScrollLogToEnd();
+    }
+
+    private void OnLogEntriesChanged(object? sender, NotifyCollectionChangedEventArgs e) => ScrollLogToEnd();
+
+    /// <summary>日志始终显示最新的条目。</summary>
+    private void ScrollLogToEnd()
+    {
+        // 等列表完成本轮的布局更新后再滚动，避免滚到旧的末尾。
+        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            var count = LogList.ItemCount;
+            if (count > 0)
+                LogList.ScrollIntoView(count - 1);
+        }, Avalonia.Threading.DispatcherPriority.Background);
     }
 
     /// <summary>“速度”列仅在“下载中”列表显示，已完成列表不显示。</summary>

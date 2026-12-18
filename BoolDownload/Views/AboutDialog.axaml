@@ -6,6 +6,8 @@
         SizeToContent="Height"
         WindowStartupLocation="CenterOwner"
         CanResize="False"
+        CanMinimize="False"
+        CanMaximize="False"
         Background="{DynamicResource DialogBackgroundBrush}">
     <StackPanel Margin="24,20" Spacing="16">
         <!-- Logo + 软件名称 -->

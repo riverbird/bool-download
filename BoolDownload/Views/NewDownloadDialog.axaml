@@ -56,8 +56,22 @@
 
         <StackPanel Spacing="6">
             <TextBlock Classes="caption" Text="{DynamicResource Loc_Field_Engine}" />
-            <ComboBox ItemsSource="{Binding EngineOptions}"
-                      SelectedIndex="{Binding SelectedEngineIndex}" />
+            <ComboBox x:Name="EngineCombo"
+                      HorizontalAlignment="Stretch"
+                      ItemsSource="{Binding EngineOptions}"
+                      SelectedIndex="{Binding SelectedEngineIndex}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate DataType="vm:DownloadEngineOption">
+                        <TextBlock Text="{Binding DisplayName}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <!-- thunder:// 专用链接只能用迅雷引擎，这里给出明确提示 -->
+            <TextBlock Text="{DynamicResource Loc_Msg_ThunderEngineOnly}"
+                       FontSize="12"
+                       Foreground="{DynamicResource MutedTextBrush}"
+                       TextWrapping="Wrap"
+                       IsVisible="{Binding IsThunderLink}" />
         </StackPanel>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">

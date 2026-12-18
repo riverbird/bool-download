@@ -203,6 +203,73 @@ public static class Localization
         ["Loc_Engine_Xunlei"] = new[] { "迅雷开放下载引擎", "Xunlei download engine" },
         ["Loc_Engine_Native"] = new[] { "原生下载引擎(HttpClient)", "Native engine (HttpClient)" },
         ["Loc_Engine_Downloader"] = new[] { "原生下载引擎(Downloader)", "Native engine (Downloader)" },
+        ["Loc_Engine_LightDl"] = new[] { "轻量下载引擎(LightDl)", "Lightweight engine (LightDl)" },
+        ["Loc_Msg_ChangelogMissing"] = new[]
+        {
+            "未找到更新日志文件(Assets/changelog.txt)。",
+            "changelog file (Assets/changelog.txt) not found.",
+        },
+        ["Loc_Msg_ThunderEngineOnly"] = new[]
+        {
+            "迅雷专用链接(thunder://)只能使用迅雷开放下载引擎。",
+            "Thunder links (thunder://) can only use the Xunlei download engine.",
+        },
+
+        // 下载日志组件
+        ["Loc_Log_PanelTitle"] = new[] { "下载日志", "Download log" },
+        ["Loc_Log_Empty"] = new[] { "选择下方下载任务后，将在此显示该任务的下载日志。", "Select a download task below to view its log here." },
+        ["Loc_Log_Expand"] = new[] { "展开日志", "Expand log" },
+        ["Loc_Log_Collapse"] = new[] { "收起日志", "Collapse log" },
+        ["Loc_Log_Clear"] = new[] { "清空日志", "Clear log" },
+        ["Loc_Log_Copy"] = new[] { "复制日志", "Copy log" },
+        ["Loc_Log_Copied"] = new[] { "已复制到剪贴板", "Copied to clipboard" },
+        ["Loc_Log_Count"] = new[] { "{0} 条记录", "{0} entries" },
+        ["Loc_Log_SplitterTip"] = new[] { "上下拖动可调整下载日志高度", "Drag up or down to resize the log" },
+
+        // 下载日志：引擎标签
+        ["Loc_LogSrc_App"] = new[] { "应用", "App" },
+        ["Loc_LogSrc_Xunlei"] = new[] { "迅雷", "Xunlei" },
+        ["Loc_LogSrc_Native"] = new[] { "HttpClient", "HttpClient" },
+        ["Loc_LogSrc_Downloader"] = new[] { "Downloader", "Downloader" },
+        ["Loc_LogSrc_LightDl"] = new[] { "LightDl", "LightDl" },
+        ["Loc_LogSrc_Torrent"] = new[] { "BT", "BT" },
+        ["Loc_LogSrc_Magnet"] = new[] { "磁力", "Magnet" },
+
+        // 下载日志：事件
+        ["Loc_LogEv_Info"] = new[] { "信息", "Info" },
+        ["Loc_LogEv_Create"] = new[] { "创建任务", "Create" },
+        ["Loc_LogEv_Resume"] = new[] { "恢复任务", "Resume" },
+        ["Loc_LogEv_Start"] = new[] { "开始下载", "Start" },
+        ["Loc_LogEv_Pause"] = new[] { "暂停下载", "Pause" },
+        ["Loc_LogEv_Progress"] = new[] { "下载进度", "Progress" },
+        ["Loc_LogEv_Complete"] = new[] { "下载完成", "Complete" },
+        ["Loc_LogEv_Failed"] = new[] { "下载失败", "Failed" },
+        ["Loc_LogEv_Metadata"] = new[] { "获取元数据", "Metadata" },
+        ["Loc_LogEv_Delete"] = new[] { "删除任务", "Delete" },
+        ["Loc_LogEv_Trash"] = new[] { "移入回收站", "Trash" },
+        ["Loc_LogEv_Open"] = new[] { "打开文件", "Open" },
+        ["Loc_LogEv_Redownload"] = new[] { "重新下载", "Redownload" },
+
+        // 下载日志：正文
+        ["Loc_Log_CreateTask"] = new[] { "引擎：{0}，链接：{1}，保存到：{2}", "Engine {0}; URL: {1}; save to: {2}" },
+        ["Loc_Log_CreateTaskConnections"] = new[] { "引擎：{0}，最大连接数：{1}，链接：{2}", "Engine {0}; max connections: {1}; URL: {2}" },
+        ["Loc_Log_ResumeTask"] = new[] { "应用启动，检测到未完成任务，尝试断点续传 {0}", "Unfinished task detected on startup, resuming {0}" },
+        ["Loc_Log_Start"] = new[] { "{0}", "Starting {0}" },
+        ["Loc_Log_Resume"] = new[] { "从断点继续下载 {0}", "Resuming {0}" },
+        ["Loc_Log_Pause"] = new[] { "用户暂停下载", "Paused by user" },
+        ["Loc_Log_Completed"] = new[] { "文件 {0}，大小 {1}", "File {0}, {1}" },
+        ["Loc_Log_CompletedNoSize"] = new[] { "文件 {0}", "File {0}" },
+        ["Loc_Log_Progress"] = new[] { "{0} / {1}（{2}%），速度 {3}", "{0} / {1} ({2}%), speed {3}" },
+        ["Loc_Log_Failed"] = new[] { "{0}", "{0}" },
+        ["Loc_Log_CreateFailed"] = new[] { "返回码 {0}", "return code {0}" },
+        ["Loc_Log_StartFailed"] = new[] { "任务 {0}", "task {0}" },
+        ["Loc_Log_ResumeFailed"] = new[] { "重建任务失败，返回码 {0}", "recreate failed, return code {0}" },
+        ["Loc_Log_LoginFailed"] = new[] { "迅雷引擎登录失败", "Xunlei engine sign-in failed" },
+        ["Loc_Log_UnsupportedRange"] = new[] { "服务器不支持分片下载（未返回 Range），已降级为单连接下载", "Server does not support range requests; falling back to a single connection" },
+        ["Loc_Log_Delete"] = new[] { "删除任务，同时清理下载文件", "Task deleted and files removed" },
+        ["Loc_Log_Trash"] = new[] { "任务移入回收站", "Task moved to recycle bin" },
+        ["Loc_Log_Redownload"] = new[] { "重新下载：清理旧文件后从头开始", "Redownloading: old files removed, starting over" },
+        ["Loc_Log_MetadataWaiting"] = new[] { "正在获取种子元数据", "Fetching torrent metadata" },
 
         // 运行时提示
         ["Loc_Msg_UpdateLatest"] = new[] { "您现在使用的是最新版本!", "You are already using the latest version." },
@@ -246,6 +313,9 @@ public static class Localization
     /// <summary>用户选择的语言（可能是“跟随系统语言”）。</summary>
     public static AppLanguage Requested { get; private set; } = AppLanguage.Chinese;
 
+    /// <summary>当前界面语言（供格式化数字/占位符使用）。</summary>
+    public static CultureInfo CurrentCulture { get; private set; } = CultureInfo.CurrentCulture;
+
     /// <summary>解析后的实际界面语言。</summary>
     public static bool IsEnglish => _index == 1;
 
@@ -271,6 +341,7 @@ public static class Localization
     {
         Requested = language;
         _index = ResolveToEnglish(language) ? 1 : 0;
+        CurrentCulture = CultureInfo.GetCultureInfo(_index == 1 ? "en-US" : "zh-CN");
 
         var resources = Application.Current?.Resources;
         if (resources is null) return;

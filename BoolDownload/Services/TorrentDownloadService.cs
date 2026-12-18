@@ -19,6 +19,8 @@ public sealed class TorrentDownload : IDisposable
     private readonly string _saveDirectory;
     private readonly string? _preferredName;
     private readonly int _maxConnections;
+    private readonly DownloadTaskLogger? _log;
+    private readonly DownloadProgressLog _progressLog;
     private readonly Timer _pollTimer;
     private TorrentManager? _manager;
     private Task? _runTask;
@@ -53,8 +55,14 @@ public sealed class TorrentDownload : IDisposable
     /// <summary>结束事件：完成 / 暂停 / 失败（后台线程触发）。</summary>
     public event EventHandler? Completed;
 
-    public TorrentDownload(string torrentPath, string saveDirectory, string? preferredName = null, int maxConnections = 50)
+    /// <summary>该任务的日志入口（供界面在“完成后”补记日志）。</summary>
+    public DownloadTaskLogger? TaskLog { get; }
+
+    public TorrentDownload(string torrentPath, string saveDirectory, string? preferredName = null, int maxConnections = 50, DownloadTaskLogger? taskLog = null)
     {
+        TaskLog = taskLog;
+        _log = taskLog;
+        _progressLog = new DownloadProgressLog(taskLog);
         _torrentPath = torrentPath;
         _saveDirectory = saveDirectory;
         _preferredName = preferredName;
@@ -97,7 +105,10 @@ public sealed class TorrentDownload : IDisposable
         }
 
         if (shouldReport)
+        {
+            _log?.Info("Pause", "Loc_Log_Pause");
             Completed?.Invoke(this, EventArgs.Empty);
+        }
     }
 
     /// <summary>从暂停状态恢复下载。</summary>
@@ -185,10 +196,15 @@ public sealed class TorrentDownload : IDisposable
             // 2. 将任务加入共享引擎
             var torrentSettings = new TorrentSettingsBuilder
             {
-                MaximumConnections = _maxConnections,
-                UploadSlots = 8,
+                // BT 相对 HTTP 的特殊之处：连接数过少时几乎拿不到速度，
+                // 因此给出下限；上限仍尊重用户设置。
+                MaximumConnections = Math.Clamp(_maxConnections, 30, 300),
+                // 上传槽位决定其他 peer 是否愿意回传数据（tit-for-tat）。
+                UploadSlots = Math.Clamp(_maxConnections / 5, 8, 40),
                 CreateContainingDirectory = true,
                 AllowDht = true,
+                // 从已连接 peer 交换更多 peer，明显提升冷门种子的速度。
+                AllowPeerExchange = true,
             }.ToSettings();
             var manager = await MonoTorrentEngine.Instance.AddAsync(_torrentPath, _saveDirectory, torrentSettings);
 
@@ -262,6 +278,8 @@ public sealed class TorrentDownload : IDisposable
             Speed = speed;
         }
 
+        _progressLog.Report(downloaded, total, speed);
+
         ProgressChanged?.Invoke(this, new NativeDownloadProgress(downloaded, total, speed));
     }
 
@@ -274,6 +292,8 @@ public sealed class TorrentDownload : IDisposable
             State = NativeDownloadState.Completed;
         }
         _pollTimer.Stop();
+        _log?.Info("Complete", "Loc_Log_Completed",
+            Name ?? _preferredName ?? string.Empty, ByteFormatter.FormatBytes((ulong)Math.Max(0, TotalBytes)));
         Completed?.Invoke(this, EventArgs.Empty);
     }
 
@@ -286,6 +306,7 @@ public sealed class TorrentDownload : IDisposable
             State = NativeDownloadState.Failed;
         }
         _pollTimer.Stop();
+        _log?.Warning("Failed", "Loc_Log_Failed", error);
         Completed?.Invoke(this, EventArgs.Empty);
     }
 }

@@ -27,6 +27,9 @@ public enum DownloadEngine
 
     /// <summary>BT 种子下载引擎（MonoTorrent 包，加载 .torrent 文件）。</summary>
     Torrent = 4,
+
+    /// <summary>轻量下载引擎（LightDl 包，多线程分段下载，支持断点续传）。</summary>
+    LightDl = 5,
 }
 
 /// <summary>原生下载任务状态。</summary>
@@ -73,6 +76,8 @@ public sealed class NativeDownload : IDisposable
     private readonly string _directory;
     private readonly string _fileName;
     private readonly int _segmentCount;
+    private readonly DownloadTaskLogger? _log;
+    private readonly DownloadProgressLog _progressLog;
     private CancellationTokenSource? _cts;
     private Task? _runTask;
     private long _totalBytes = -1;
@@ -98,13 +103,43 @@ public sealed class NativeDownload : IDisposable
     /// <summary>任务结束（完成/暂停/失败）时触发（后台线程触发，需自行切换到 UI 线程）。</summary>
     public event EventHandler? Completed;
 
-    public NativeDownload(string url, string directory, string fileName, int segmentCount)
+    /// <summary>该任务的日志入口（供界面在“完成后”补记日志）。</summary>
+    public DownloadTaskLogger? TaskLog { get; }
+
+    public NativeDownload(string url, string directory, string fileName, int segmentCount, DownloadTaskLogger? taskLog = null)
     {
+        TaskLog = taskLog;
+        _log = taskLog;
+        _progressLog = new DownloadProgressLog(taskLog);
         _url = url;
         _directory = directory;
         _fileName = fileName;
         _segmentCount = Math.Clamp(segmentCount, 1, 128);
-        _http = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
+        _http = CreateClient();
+    }
+
+    /// <summary>
+    /// 下载专用 HttpClient：
+    /// - 放开每台主机的连接数上限（默认仅 2 个，分片下载会排队，严重限制吞吐）；
+    /// - 连接复用与长连接，减少重复握手；
+    /// - 整体超时不设限（大文件），依靠读取活动的超时判定避免长期挂死。
+    /// </summary>
+    private static HttpClient CreateClient()
+    {
+        var handler = new SocketsHttpHandler
+        {
+            MaxConnectionsPerServer = 64,
+            PooledConnectionLifetime = TimeSpan.FromMinutes(10),
+            PooledConnectionIdleTimeout = TimeSpan.FromSeconds(60),
+            ConnectTimeout = TimeSpan.FromSeconds(15),
+            AutomaticDecompression = System.Net.DecompressionMethods.None,
+            EnableMultipleHttp2Connections = true,
+        };
+
+        var client = new HttpClient(handler) { Timeout = Timeout.InfiniteTimeSpan };
+        client.DefaultRequestHeaders.UserAgent.ParseAdd(
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) BoolDownload/1.0");
+        return client;
     }
 
     private string PartPath(int index) => Path.Combine(_directory, $"{_fileName}.part{index}");
@@ -137,18 +172,23 @@ public sealed class NativeDownload : IDisposable
     }
 
     /// <summary>取消并删除下载产物（分片与最终文件）。</summary>
-    public async Task DeleteAsync(bool deleteFile)
+    /// <summary>停止下载并等待后台线程退出（不删除任何文件，便于随后重新下载）。</summary>
+    public async Task StopAsync()
     {
         CancellationTokenSource? cts;
         lock (_sync) cts = _cts;
         try { cts?.Cancel(); }
         catch (ObjectDisposedException) { }
 
-        if (_runTask is not null)
-        {
-            try { await _runTask; }
-            catch { }
-        }
+        var task = _runTask;
+        if (task is null) return;
+        try { await task; }
+        catch { }
+    }
+
+    public async Task DeleteAsync(bool deleteFile)
+    {
+        await StopAsync();
 
         for (var i = 0; i < _segmentCount; i++)
             TryDeleteFile(PartPath(i));
@@ -186,8 +226,11 @@ public sealed class NativeDownload : IDisposable
                 throw new InvalidOperationException("无法获取文件大小");
             Interlocked.Exchange(ref _totalBytes, total);
 
+            _log?.Info("Start", "Loc_Log_Start", _fileName);
+
             if (!canRange)
             {
+                _log?.Warning("Start", "Loc_Log_UnsupportedRange");
                 // 服务器不支持 Range：清空分片后整段下载，避免续传造成数据损坏。
                 for (var i = 0; i < _segmentCount; i++)
                     TryDeleteFile(PartPath(i));
@@ -209,16 +252,20 @@ public sealed class NativeDownload : IDisposable
             await MergePartsAsync(segmentCount);
 
             lock (_sync) State = NativeDownloadState.Completed;
+            _log?.Info("Complete", "Loc_Log_Completed",
+                _fileName, ByteFormatter.FormatBytes((ulong)Math.Max(0, _totalBytes)));
         }
         catch (OperationCanceledException)
         {
             // 用户暂停：保留分片以便续传。
             lock (_sync) State = NativeDownloadState.Paused;
+            _log?.Info("Pause", "Loc_Log_Pause");
         }
         catch (Exception ex)
         {
             Error = ex.Message;
             lock (_sync) State = NativeDownloadState.Failed;
+            _log?.Failure("Failed", ex, "Loc_Log_Failed");
         }
         finally
         {
@@ -357,10 +404,13 @@ public sealed class NativeDownload : IDisposable
         if (speed < 0) speed = 0;
         Interlocked.Exchange(ref _speed, speed);
 
-        ProgressChanged?.Invoke(this, new NativeDownloadProgress(
-            Interlocked.Read(ref _downloadedBytes),
-            Interlocked.Read(ref _totalBytes),
-            Interlocked.Read(ref _speed)));
+        var downloaded = Interlocked.Read(ref _downloadedBytes);
+        var total = Interlocked.Read(ref _totalBytes);
+        var currentSpeed = Interlocked.Read(ref _speed);
+
+        _progressLog.Report(downloaded, total, currentSpeed);
+
+        ProgressChanged?.Invoke(this, new NativeDownloadProgress(downloaded, total, currentSpeed));
     }
 
     private static void TryDeleteFile(string path)

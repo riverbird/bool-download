@@ -1,0 +1,1286 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": "artifact_0ec7dcde3f4b1adbe4b41832",
+      "current_revision_id": "revision_78260c27aaf5959c23b88c0c",
+      "filename": "dump.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": ".box-agent-scratch/apidump/dump.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_78260c27aaf5959c23b88c0c",
+          "produced_at": "2026-12-18T11:00:38+08:00",
+          "sha256": "a50e4b36b097c69616fbc1841140af231b9de832efb531bb5a5f913c595c7040",
+          "size": 1348,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_6421d686e6814ac31f9c6386",
+      "current_revision_id": "revision_fd5359b43f3293af9c1ef72f",
+      "filename": "apidump.csproj",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": ".box-agent-scratch/apidump/apidump.csproj",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_fd5359b43f3293af9c1ef72f",
+          "produced_at": "2026-12-18T11:00:40+08:00",
+          "sha256": "45550ae32c7627c28eec15e74e7651a203e0fc374c5e745d3557b40d9ce9c07e",
+          "size": 195,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_4576d69cacebc479e26eb047",
+      "current_revision_id": "revision_2243d3104db0b13946bf5d6e",
+      "filename": "LightDlDownloadService.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload/Services/LightDlDownloadService.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_089272937ff2be37cd7f6ff6",
+          "produced_at": "2026-12-18T11:02:40+08:00",
+          "sha256": "d3290ff4302a9b2a7050e40d38934d92b28510910af4daaf3f6d54921e9d227e",
+          "size": 7700,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_5860d3595e96902c008fbce2",
+          "produced_at": "2026-12-18T11:02:49+08:00",
+          "sha256": "1dbb089619bf05c23850d85c0eb5c80b993efbaeba0c1ef94807156aa357335c",
+          "size": 7734,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_b5e6464c32e4efcdd073234a",
+          "produced_at": "2026-12-18T11:02:51+08:00",
+          "sha256": "469f7e00cbae0077e591b682a87cd2d793a62254fc096414e51f32507ade8b30",
+          "size": 7754,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_a8d491da08ef131685cfb1a1",
+          "produced_at": "2026-12-18T11:02:53+08:00",
+          "sha256": "1f5af8db03f47524057aa440a5325bf30d875e5479100798e4f7e52f5530f829",
+          "size": 7753,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_4d92c090bf806deac1cd3ffd",
+          "produced_at": "2026-12-18T11:02:54+08:00",
+          "sha256": "7e73081af3e568fd226e9f78407db920e64409fbb0fe5f03ca1dc653bd0c50d2",
+          "size": 7666,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_729a3385a5af3d8b6b8a709d",
+          "produced_at": "2026-12-18T11:04:40+08:00",
+          "sha256": "2230d3e995d9e4d36eeb2c37babcdee8a09b38cd9d46a2c37f7338a064daaff4",
+          "size": 7704,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_cb2a0567cfc962ce53df39d9",
+          "produced_at": "2026-12-18T11:04:41+08:00",
+          "sha256": "b65419d54771355a6f403b1a4d6405a369f1e0ef435b6d194f21fed4f57ebb43",
+          "size": 7732,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_0b144f23311ee61df0d0071e",
+          "produced_at": "2026-12-18T11:28:33+08:00",
+          "sha256": "f31864f4aad28b35487330c219d8a59d95db2f7779fba7bec548e73cde99bb06",
+          "size": 8662,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_2243d3104db0b13946bf5d6e",
+          "produced_at": "2026-12-18T11:28:37+08:00",
+          "sha256": "33737fd3dd8055e7214d9cb655514ba3cf377dbead7124b39d42b1ecb31a1b76",
+          "size": 8692,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_fcf45eb01fd8e55609cd8f78",
+      "current_revision_id": "revision_a3007b7d691e451924ce89e3",
+      "filename": "NativeDownloadService.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload/Services/NativeDownloadService.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_9f2632615a507ab5d1d2f387",
+          "produced_at": "2026-12-18T11:03:02+08:00",
+          "sha256": "553cf77e61f31dadb069fab0da24a29b5cc611fb8cb0e5f0960c05000166413c",
+          "size": 13444,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_00166189d2d1469c325a2de7",
+          "produced_at": "2026-12-18T11:24:28+08:00",
+          "sha256": "89ae84c31afd0aa98aab2f561346af87bac5557aa30830da7f46329bf55bad7c",
+          "size": 13845,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_4f66c0961dc78c07ba49bbc3",
+          "produced_at": "2026-12-18T11:24:54+08:00",
+          "sha256": "5bc2a4095e459cbee03db0408f9d1de434cbcab97f832e01b7aacdb0f9d0da64",
+          "size": 13978,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_10638a421b723b1b53afaba7",
+          "produced_at": "2026-12-18T11:24:58+08:00",
+          "sha256": "6977a95e3883b8af4c58af63bd039cd32ec968e4fb13ab662119e26977e8ff1a",
+          "size": 14235,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_a3007b7d691e451924ce89e3",
+          "produced_at": "2026-12-18T11:25:09+08:00",
+          "sha256": "98ff0ce70a63ae5f86481e2e69293ee8e289c5d1e200265234a4a40719ea9407",
+          "size": 14370,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_c4f31cd33a737fa1f65e02d8",
+      "current_revision_id": "revision_f83def8ab6f15b82b94c02c3",
+      "filename": "Localization.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload/Services/Localization.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_54cef9185b1ba40a41e22a77",
+          "produced_at": "2026-12-18T11:03:05+08:00",
+          "sha256": "b3a5bbdc0fcff67f0089d11b0801ff52bc02bc5ba4a3cd25ade10a33b3a09d3f",
+          "size": 15091,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_92782b4eaee4648e0b940e06",
+          "produced_at": "2026-12-18T11:23:25+08:00",
+          "sha256": "a052e0aa48e30475cc78896b9605d02918f4805e14b4881c8a01cee7583b0b18",
+          "size": 19287,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_f83def8ab6f15b82b94c02c3",
+          "produced_at": "2026-12-18T11:29:40+08:00",
+          "sha256": "b5458a7c3a3a3ffd049d7143b4a48ebaf0b485ca2777661323880d01943cc0ac",
+          "size": 19560,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_b3d9a58d8e887c6f2060971f",
+      "current_revision_id": "revision_4cbb6ce6e947d81b932b7cb2",
+      "filename": "NewDownloadViewModel.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload/ViewModels/NewDownloadViewModel.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_6e82bca9f691f8ffbc1c1e8c",
+          "produced_at": "2026-12-18T11:03:08+08:00",
+          "sha256": "82ee7b6c356fcf0807ecaa6addefbae660e7856a9c4c34f0e15bf57a5cfab3bb",
+          "size": 3375,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_4cbb6ce6e947d81b932b7cb2",
+          "produced_at": "2026-12-18T11:03:18+08:00",
+          "sha256": "32dfe213196e57efa45d19eb2d5a33a29fc314f3bd0726a28d064a6d6d5883a1",
+          "size": 3935,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_7c129035f7777cab2505031a",
+      "current_revision_id": "revision_1d880bd0a71a75fa19f0f9e7",
+      "filename": "DownloadViewModel.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload/ViewModels/DownloadViewModel.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_8f353036d296307b9d6f0de8",
+          "produced_at": "2026-12-18T11:03:26+08:00",
+          "sha256": "d28e7c5d7c4d8b2675581012a47352a63c842c9d99d506793a6dc7c18e0a6b4d",
+          "size": 66533,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_189ce198846d519eb477acb7",
+          "produced_at": "2026-12-18T11:03:32+08:00",
+          "sha256": "c7327bf8cd46317e79618397e9174f06653886f939b7159d3dddade5ffc2e266",
+          "size": 66708,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_dc3177f466ad482719daa055",
+          "produced_at": "2026-12-18T11:03:33+08:00",
+          "sha256": "d28b6b595a88e3b092153492e1aafc7e2837a8fa988b9303a88b51d7cfd273ea",
+          "size": 66894,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_aa10d26cc15ff1f53211e5fb",
+          "produced_at": "2026-12-18T11:03:35+08:00",
+          "sha256": "60f2c63c5a551ffab13323584bedc469b7853861ca6bd467a551c2cb4193db8e",
+          "size": 66904,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_38ee644ddd0b57c5da8aba97",
+          "produced_at": "2026-12-18T11:03:43+08:00",
+          "sha256": "dccb07a14af520385e6c5fe545dcd54860d2644239f899c5a51b29d0f4f8b613",
+          "size": 67270,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_86f39d739785eed0f0e99863",
+          "produced_at": "2026-12-18T11:03:45+08:00",
+          "sha256": "b6b327de872ceea9f8e532652def06db9ff61860a606bf829d386fa0b15438b2",
+          "size": 67460,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_4ef5f48121651ef2e85eb2d4",
+          "produced_at": "2026-12-18T11:03:46+08:00",
+          "sha256": "07e67658ff01e46426dd49862d3aa809be162a1a9f8119ce573be54009b7dfdb",
+          "size": 67655,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_1fdc12990b2666f6757cc393",
+          "produced_at": "2026-12-18T11:03:48+08:00",
+          "sha256": "63e2074e7b08ecf0ea8f87038345e5c78555641f5f5a6852d6aae85f6d3de922",
+          "size": 67850,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_820d1e6e49f3134c25274b76",
+          "produced_at": "2026-12-18T11:03:54+08:00",
+          "sha256": "5a884941907cca7815b88a4455451cf287778c16efce1d17af38aadc691c278e",
+          "size": 68012,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_dadc63c2ad8080468d7b0a52",
+          "produced_at": "2026-12-18T11:03:55+08:00",
+          "sha256": "fe1924bb82733c656863bdd7da2cfb4e950695a874a77b00a7ff36b386293b02",
+          "size": 68180,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_15efd1eb72fb7fa13add919c",
+          "produced_at": "2026-12-18T11:03:57+08:00",
+          "sha256": "78764ca615d2eb79eea835fadb4397304f6c4e56c837a394524fb9a19b163aef",
+          "size": 68470,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_5fff6edfa9d085ff709a5e1b",
+          "produced_at": "2026-12-18T11:04:03+08:00",
+          "sha256": "0c2ab8ba209e31ff5a3de4a139cbd3e9b0867d2b6ccda409cd35b23bbe89c627",
+          "size": 69201,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_93d7dc1a7aff881f14dc48ab",
+          "produced_at": "2026-12-18T11:04:07+08:00",
+          "sha256": "6d872740a571e998b342401662e87a71c98f5485b6f7525a96e5fce9673e8ea9",
+          "size": 69527,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_ecb5b2d6b6e465e1411e3c6c",
+          "produced_at": "2026-12-18T11:04:09+08:00",
+          "sha256": "cd6da1de68331fe067f6c184b3042e74ef04cb798e17f5404aba606b77f4dde2",
+          "size": 69814,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_bb28aa96389d2666b47ee2f4",
+          "produced_at": "2026-12-18T11:04:17+08:00",
+          "sha256": "1be007319bddcfdaa26817d6a4b4995e902075089c527b4b4b672506e58aca1a",
+          "size": 73805,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_b112abf8f4e59426e2e5e28f",
+          "produced_at": "2026-12-18T11:20:35+08:00",
+          "sha256": "a5de80d1a27975e6febf8d66653adbd2511fc808c92b29c99c8f955ee932f20b",
+          "size": 72971,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_f928523c8d6103a5eacaa91b",
+          "produced_at": "2026-12-18T11:29:10+08:00",
+          "sha256": "902842b831986e56a041e2570701c9890fea65946adb43f88619edd0bfd33a05",
+          "size": 73331,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_f2ccef80f96c068b6bb14957",
+          "produced_at": "2026-12-18T11:29:13+08:00",
+          "sha256": "ae3e753e3320a119b3a1680429cc1ada866766263f190001e5f529e3161db214",
+          "size": 74325,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_029b88ee35a1e18e930c4a57",
+          "produced_at": "2026-12-18T11:29:17+08:00",
+          "sha256": "b3c82897de5796f59ea81d82759252acd8ecc3382f5e6e026a12a41f15d15bec",
+          "size": 74649,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_b308436035adaf27d5813a9d",
+          "produced_at": "2026-12-18T11:29:58+08:00",
+          "sha256": "b8c7cdf98dfe4a67328649408b896fc3e6b155a822b5ee0ff69d2f253a78fac6",
+          "size": 76201,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_61a51a8b0c8ca1959faa68e3",
+          "produced_at": "2026-12-18T11:30:02+08:00",
+          "sha256": "b9444c312b6852b9988de2e82339bae53e61de45dedb59621f029c7fa96b5f08",
+          "size": 77027,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_1a62619822f9292865eb4b55",
+          "produced_at": "2026-12-18T11:30:18+08:00",
+          "sha256": "9aa709d81fa8691e0a9c7ce9bbf6f5e7deaadfcc6bab310666357dbc4d654869",
+          "size": 76504,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_b41ca138f68bbd98f6687e25",
+          "produced_at": "2026-12-18T11:30:24+08:00",
+          "sha256": "56a6362b76a062387bfe89665204d951ef6fd04e982f73a926932f3bbdfabbeb",
+          "size": 76833,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_83a5397c750f107ea4759bd7",
+          "produced_at": "2026-12-18T11:30:31+08:00",
+          "sha256": "0998d17ef9f677d45f9f6369555191622885f3f86cad1420b7363a430a333692",
+          "size": 76963,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_817d2e83aff23e3298709165",
+          "produced_at": "2026-12-18T11:32:27+08:00",
+          "sha256": "93a24f5359ae50daf4a38e9a8cf7c72ceb96d14f0ec7ed239d5ec3d19f366c2a",
+          "size": 79514,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_49a7d18af7e68644e65d1f77",
+          "produced_at": "2026-12-18T11:34:58+08:00",
+          "sha256": "62a89a1f00633552b382a4f63a155ea30545767b0d5100f10627925b597443c5",
+          "size": 83206,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_06feadbb077eca247d2e8cff",
+          "produced_at": "2026-12-18T11:35:21+08:00",
+          "sha256": "ffc66cc22ebcc8cdb390c59e82663ac9042fd6168dabb46f6cfa4addb59957d9",
+          "size": 83244,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_1634979b66181dbc9fadd12d",
+          "produced_at": "2026-12-18T11:36:07+08:00",
+          "sha256": "6f3c770382de7c7c13e207437952c06be96205afc3be2defc8df69950bf8373d",
+          "size": 83302,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_bfa2aeb735be51c1cb6185fa",
+          "produced_at": "2026-12-18T11:36:26+08:00",
+          "sha256": "4d69d4b2c2558bf4da64a3dd8717a8e4fee33c82cd56e2fb64dd90699e469e95",
+          "size": 83254,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_1d880bd0a71a75fa19f0f9e7",
+          "produced_at": "2026-12-18T11:36:36+08:00",
+          "sha256": "1b2a999687945a72debd0a89e5ecfcfe035cadae345f7e7494bef0bd3f32a15f",
+          "size": 83272,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_2f3f00ef3f917eedd96e0768",
+      "current_revision_id": "revision_ad182579475168b803324796",
+      "filename": "BoolDownload.dll",
+      "kind": "file",
+      "mime": "application/x-msdownload",
+      "rel_path": "BoolDownload/bin/Debug/net11.0/BoolDownload.dll",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_ad182579475168b803324796",
+          "produced_at": "2026-12-18T11:04:51+08:00",
+          "sha256": "1c9bad4bcb8df0d428289b3ca409a0d4719f90b410fb05b0f3d5c97276b21f3f",
+          "size": 1842688,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_908d2f1fd300c8929ca6e944",
+      "current_revision_id": "revision_b8d93d4b90ced3639eacd365",
+      "filename": "server.py",
+      "kind": "code",
+      "mime": "text/x-python",
+      "rel_path": ".box-agent-scratch/lightdl-test/server.py",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_b8d93d4b90ced3639eacd365",
+          "produced_at": "2026-12-18T11:05:04+08:00",
+          "sha256": "974d655d5da3b3dc2ca26faa4f9c1dea229854a5f161e5cd80cd088a17eff483",
+          "size": 2649,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_83ede0f68256ccea26c301e3",
+      "current_revision_id": "revision_9ba8d5b4086b7f343b765ab8",
+      "filename": "Program.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": ".box-agent-scratch/lightdl-test/Program.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_9ba8d5b4086b7f343b765ab8",
+          "produced_at": "2026-12-18T11:05:07+08:00",
+          "sha256": "d16811abe8f7468c504fef835840cda180d6dfbbaf3eff7d8cbf197f4a42271d",
+          "size": 2291,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_7434439f0ccaf1ee41abb71d",
+      "current_revision_id": "revision_6c65316d94e6d19aaee52244",
+      "filename": "LightDlTest.csproj",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": ".box-agent-scratch/lightdl-test/LightDlTest.csproj",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_cf17387c5e0b709411a09927",
+          "produced_at": "2026-12-18T11:05:09+08:00",
+          "sha256": "67236bf9ef0c5242f84df33bd6b5c7b580ae20cb11fbd4fd57bc8ed93e095968",
+          "size": 557,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        },
+        {
+          "artifact_revision_id": "revision_6c65316d94e6d19aaee52244",
+          "produced_at": "2026-12-18T11:05:56+08:00",
+          "sha256": "fe2117820a940280d605c7487ee78cd5e7efa8ba16c26a18f3be6d49b843025a",
+          "size": 626,
+          "turn_id": "01a28716-a004-715f-83ef-ce88898b5eb5"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_1d33626e24cc3ef194afda65",
+      "current_revision_id": "revision_ab980accb8954cc24ed050d0",
+      "filename": "ByteFormatter.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload/Services/ByteFormatter.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_ab980accb8954cc24ed050d0",
+          "produced_at": "2026-12-18T11:20:23+08:00",
+          "sha256": "5d1e9f795cceb512b46758079ac8470fd1d760366c985d2fabb422547ce4b198",
+          "size": 1210,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_d81c75c677d139ca914629e0",
+      "current_revision_id": "revision_14ee122ec2cce455b1bbcb79",
+      "filename": "DownloadLog.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload/Services/DownloadLog.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_d62123955bb6a35b5239a49a",
+          "produced_at": "2026-12-18T11:20:47+08:00",
+          "sha256": "0df477bbf282b3d615f3ec7c6f0de27186bb0978a2ec306b42faf562446ed495",
+          "size": 5925,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_f67798cb21c94b9a71a3d63b",
+          "produced_at": "2026-12-18T11:20:58+08:00",
+          "sha256": "281220a43ed47b4affed871f155beda1cc5823d8d2ee80c43288ea86a288376e",
+          "size": 4973,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_adbf7a47ed7131fa2d4c29c0",
+          "produced_at": "2026-12-18T11:21:36+08:00",
+          "sha256": "54cf20b2f3d19eb5f21ce54275838e41a58a51c138677aab75e94d5a9979a245",
+          "size": 4593,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_85f84e0768ae2dfdc544eb64",
+          "produced_at": "2026-12-18T11:21:39+08:00",
+          "sha256": "403a1a82a5bbd20b150b34bfc18f0949ddcbceede3d03aaa66e41b078b6fcaad",
+          "size": 4528,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_a5fe80b85d072d875b8cc4a2",
+          "produced_at": "2026-12-18T11:21:46+08:00",
+          "sha256": "0eb8c8b60e56707a56ffe76505450eb2083c70285db51ef93aaef215a5a4f2aa",
+          "size": 4993,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_14ee122ec2cce455b1bbcb79",
+          "produced_at": "2026-12-18T11:38:01+08:00",
+          "sha256": "d16fb02e9fb494f0238b3ca7b04491b7ca25b94c3ca399c172a82cce5fe1d1b7",
+          "size": 4444,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_8e07361d2984aed454ac2445",
+      "current_revision_id": "revision_a53d3b8d2e6cbe451bd50f11",
+      "filename": "DownloadLogSink.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload/Services/DownloadLogSink.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_24f3430ac30e160e07f779d9",
+          "produced_at": "2026-12-18T11:21:13+08:00",
+          "sha256": "d4e1e88aad7d38636a6a180d3b8fa8fadc371684eed99ea5c6c5dd1d5fc58bdb",
+          "size": 9180,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_830e26e6cd1bc53b7e796454",
+          "produced_at": "2026-12-18T11:21:29+08:00",
+          "sha256": "da1ce30aceee0b36e5b09e2009259e1bcbc2d8ce9b383d1901570946f5f7ad49",
+          "size": 8544,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_9ba1b24e33615f9d79b60872",
+          "produced_at": "2026-12-18T11:22:24+08:00",
+          "sha256": "31b7e96a24033856ad56ccaac4fe2236c300698ba04ab8180b4cd5de6c59014f",
+          "size": 9069,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_6596fc49cafc62a96ddd506c",
+          "produced_at": "2026-12-18T11:22:37+08:00",
+          "sha256": "cddbb7b928706a662151825e7281f061a8a4c49c7e21aa5e9157d999fe956688",
+          "size": 9371,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_1970cc4de6c07485c0cb7a0e",
+          "produced_at": "2026-12-18T11:22:42+08:00",
+          "sha256": "9904125c107335249fa1042ea27ffded20ab64bc386f4c6d976e0d0fec057f7b",
+          "size": 9545,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_e4be3cac9deb672d1fbe39f1",
+          "produced_at": "2026-12-18T11:22:46+08:00",
+          "sha256": "214ad91c59c4da94c5a32bf92e208aedd41992dd3398c800a9e1472eec19aa16",
+          "size": 9702,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_d2932480cf9e5534917ed434",
+          "produced_at": "2026-12-18T11:30:47+08:00",
+          "sha256": "e441d4f670e7b1781da5a6932c06c680cd79a5668471da8d42e29823aaf7ba67",
+          "size": 10060,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_c0d3a9d4deba1d9690b562b9",
+          "produced_at": "2026-12-18T11:31:00+08:00",
+          "sha256": "e2d6fd7700c1ab24022037eee8aed9c2a80b7bb6e9df41fec296507d9b3c1616",
+          "size": 10032,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_213d186fd30bc89e5d43627d",
+          "produced_at": "2026-12-18T11:31:04+08:00",
+          "sha256": "7c57860651d7a27d857c3be65161494ecea83939954e8991cc0b6a02b4504c40",
+          "size": 10245,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_d7ae82e6df201e5cdc96ad88",
+          "produced_at": "2026-12-18T11:31:08+08:00",
+          "sha256": "e8a707cdf55d7643388b34636df4f304eb74fcb702ab2022568601de41fdeb54",
+          "size": 10435,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_a53d3b8d2e6cbe451bd50f11",
+          "produced_at": "2026-12-18T11:41:40+08:00",
+          "sha256": "ef1e7db60a4046112dbeb9a78e7683f6a64b9be36757e768af6a9235d5aa3dc8",
+          "size": 11030,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_300fed7a9bb99321c88f97c5",
+      "current_revision_id": "revision_67ce2194181cda7c3e9d38c6",
+      "filename": "DownloadTaskLog.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload/Services/DownloadTaskLog.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_1929c53a04e2a84ac68aed81",
+          "produced_at": "2026-12-18T11:22:04+08:00",
+          "sha256": "c04e8222644a7de24de1f0c5d10d50a094c024537c7e382f831d55e326b753a5",
+          "size": 1325,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_67ce2194181cda7c3e9d38c6",
+          "produced_at": "2026-12-18T11:22:10+08:00",
+          "sha256": "2cbedb696865368946cb7d1798dc33fa5c03c751eaf8390db4a9273cf666d4d0",
+          "size": 899,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_2eeed80bdbd9f3e38c13c50e",
+      "current_revision_id": "revision_c335f653d8a752ab241bab72",
+      "filename": "DownloadTaskLogger.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload/Services/DownloadTaskLogger.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_edd5dd28769f7f4f35baec6c",
+          "produced_at": "2026-12-18T11:22:57+08:00",
+          "sha256": "13fd34edd8643370c40dc48899d2990505d1db678eea34940c8de0277207eea7",
+          "size": 2565,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_c335f653d8a752ab241bab72",
+          "produced_at": "2026-12-18T11:23:06+08:00",
+          "sha256": "c1dbb895ec0e9315b759ac2fed1706122f709b7e4b25c67cae9d0f3b3aadbf20",
+          "size": 2777,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_1ea2e3b2e3c74d6152f0a012",
+      "current_revision_id": "revision_461fbb34f91f5176aaafe070",
+      "filename": "DownloadProgressLog.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload/Services/DownloadProgressLog.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_461fbb34f91f5176aaafe070",
+          "produced_at": "2026-12-18T11:23:48+08:00",
+          "sha256": "ab7dbc11b827c182dee877de2763774db1b0aa21ee52da87bf6c58bb69394551",
+          "size": 1835,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_441876448daa84886817ac8c",
+      "current_revision_id": "revision_ac5a2e539a7c416b2dd67a8c",
+      "filename": "DownloaderDownloadService.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload/Services/DownloaderDownloadService.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_d7b668b140cd051594afdefb",
+          "produced_at": "2026-12-18T11:25:21+08:00",
+          "sha256": "3ad20f1621a444313fb44b5eeb4f741752a7531072673b5273bd0b13bc8beb9a",
+          "size": 8173,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_9b3682b19d9d9ea5ae156a61",
+          "produced_at": "2026-12-18T11:25:27+08:00",
+          "sha256": "b254384b69095b760a8af864bb9690b0e0e7314925b947fbdfbe3b1e9509df43",
+          "size": 8472,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_77dbd051500b50c079bd64b5",
+          "produced_at": "2026-12-18T11:25:33+08:00",
+          "sha256": "0c2e98f1c7ebef69bdd8b2ed8b0fefdbd45e8200815040fb978301bd86abede9",
+          "size": 8545,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_92938878e38453b2f018182c",
+          "produced_at": "2026-12-18T11:25:38+08:00",
+          "sha256": "6ba02af15bb80784e50e5318b4978f94e868f8a77827e0327172faf8694971f0",
+          "size": 8644,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_ca374e799d4765679782dea5",
+          "produced_at": "2026-12-18T11:25:54+08:00",
+          "sha256": "f513658b6d7adc339a60df0fbacc573db38a4165b8da58fe89cbe093041faa17",
+          "size": 8734,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_2a847889901bbd8360c6b877",
+          "produced_at": "2026-12-18T11:26:00+08:00",
+          "sha256": "119617014c2738fa21c58e09db5959b4f1218a09f658ea0d8836d662e4397504",
+          "size": 8956,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_3c68311eba19297318198e68",
+          "produced_at": "2026-12-18T11:28:25+08:00",
+          "sha256": "d9ac549e3036f6b62d5862a12e0bfd66d31ed9d61832e22da37bf8007c014d69",
+          "size": 8996,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_ac5a2e539a7c416b2dd67a8c",
+          "produced_at": "2026-12-18T11:28:29+08:00",
+          "sha256": "09881dfdf08c40156bd75fcaea176578897eae59014ba478504fa8b24963fa8e",
+          "size": 9027,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_cdb188f93d5470e7dd7875d4",
+      "current_revision_id": "revision_0a6b3c7a41124e250ad6511e",
+      "filename": "BoolDownload.csproj",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload/BoolDownload.csproj",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_0a6b3c7a41124e250ad6511e",
+          "produced_at": "2026-12-18T11:27:27+08:00",
+          "sha256": "b274af0501393605d210bdeec741e1ba7f1f97fed8cfdad5629262473f45a3ad",
+          "size": 1635,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_bca5a2fdd9bb0b3f2c0571e6",
+      "current_revision_id": "revision_3e64bfe6e633cb74018a5be2",
+      "filename": "App.axaml.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload/App.axaml.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_3e64bfe6e633cb74018a5be2",
+          "produced_at": "2026-12-18T11:35:01+08:00",
+          "sha256": "ff391dad8dcec2821e0c99a55df384dfd097ef01139698f2c922bda3cab58979",
+          "size": 1606,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_01310dc719a1537295b3c4c2",
+      "current_revision_id": "revision_c9121ddbd97e70aeea5c8c26",
+      "filename": "DownloadView.axaml",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload/Views/DownloadView.axaml",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_c9121ddbd97e70aeea5c8c26",
+          "produced_at": "2026-12-18T11:37:28+08:00",
+          "sha256": "9c00af063db3f1618335e1fa7ad39125ab840fe12d4e166fa346bf2287b7a7dd",
+          "size": 22904,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_535eee28edc8dd04be90201a",
+      "current_revision_id": "revision_8aece4a3c02d7cf11e6d81a7",
+      "filename": "logpanel.xaml.txt",
+      "kind": "document",
+      "mime": "text/plain",
+      "rel_path": ".box-agent-scratch/logpanel.xaml.txt",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_8aece4a3c02d7cf11e6d81a7",
+          "produced_at": "2026-12-18T11:37:43+08:00",
+          "sha256": "94428e12bbb1c7612836cb5f65e5c4cf416ad6b9a9fd72ae2ab23c48faf29565",
+          "size": 10511,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_4771b1a45ecceae66bcccbd3",
+      "current_revision_id": "revision_75727bb1014157ef4ed77604",
+      "filename": "LogUiHarness.csproj",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": ".box-agent-scratch/logui/LogUiHarness.csproj",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_5fe4973eeba0de54a2c36fa0",
+          "produced_at": "2026-12-18T11:39:11+08:00",
+          "sha256": "e683386e714752e0fe66e1c250445b687da2eb47fe18c6005704b0edb78d3d73",
+          "size": 2062,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_12ee0fd651c52aa6613eb717",
+          "produced_at": "2026-12-18T11:39:32+08:00",
+          "sha256": "77b041b3fd72ea247d6f25d19074c68c8e3ab0067985f62770a4d641bd4ea88a",
+          "size": 1691,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_66e4c0a1f57523d8a2a65b09",
+          "produced_at": "2026-12-18T11:40:15+08:00",
+          "sha256": "4272cfabf59b2099616ee01062319203d786ca10bb794aedd0e6e52b3833edd0",
+          "size": 2279,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_75727bb1014157ef4ed77604",
+          "produced_at": "2026-12-18T14:05:10+08:00",
+          "sha256": "9c039762f9f5e6c6cf8905afa38efddbbbd90a9ec827badf63ff4e3e2faa158d",
+          "size": 2339,
+          "turn_id": "01a287be-220a-71ee-8b47-853119c5dfdd"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_9c33afbe97a0b667d40e52e2",
+      "current_revision_id": "revision_f29fa3f3657a9384f81f4904",
+      "filename": "Program.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": ".box-agent-scratch/logui/Program.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_fddf31a5d27b549041983342",
+          "produced_at": "2026-12-18T11:39:33+08:00",
+          "sha256": "85ec1c408301b741b5bc000fba86b5e51dda8a87d931a377ff33a8c34620af3d",
+          "size": 3939,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_fd9d1375b39137d791e988d6",
+          "produced_at": "2026-12-18T11:52:45+08:00",
+          "sha256": "f11103a2200d6b93ee0a546c6492b282012daf8d3c6930621a68160c3bfab577",
+          "size": 2860,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        },
+        {
+          "artifact_revision_id": "revision_64fb3e56ec29464d5607eb2f",
+          "produced_at": "2026-12-18T12:12:53+08:00",
+          "sha256": "19556122c978bdd1523969ba31aabf608b42984903318d238126a049d05c6a76",
+          "size": 4768,
+          "turn_id": "01a2874f-410d-7666-b0d9-fabceb294673"
+        },
+        {
+          "artifact_revision_id": "revision_b6113ec70112e0550b44086a",
+          "produced_at": "2026-12-18T13:50:14+08:00",
+          "sha256": "8be6926a8b718318a1bd13f079a3fb537495f814fdb205aec0e375d15cc8c5d9",
+          "size": 3595,
+          "turn_id": "01a287b0-15df-73fc-aa74-3cbdfa9facb0"
+        },
+        {
+          "artifact_revision_id": "revision_3e86bf7ddd1f2c6078a38b04",
+          "produced_at": "2026-12-18T14:04:21+08:00",
+          "sha256": "6946bf1529849b652152aa4ec05050383b0ada5d6203dd09bcc843e764535cd9",
+          "size": 2873,
+          "turn_id": "01a287be-220a-71ee-8b47-853119c5dfdd"
+        },
+        {
+          "artifact_revision_id": "revision_a5b769b0e6ba2cd89e66a7a6",
+          "produced_at": "2026-12-18T14:06:11+08:00",
+          "sha256": "d1f1a2b13b7b272b629d2d61eed1aa80dfbc0e9d23af5dfd0ae1341b30158894",
+          "size": 2011,
+          "turn_id": "01a287be-220a-71ee-8b47-853119c5dfdd"
+        },
+        {
+          "artifact_revision_id": "revision_0c716b44c88369484405f3e5",
+          "produced_at": "2026-12-18T14:07:29+08:00",
+          "sha256": "cd736ddc85f85e701593e1ae678208d34a09d5f055e0ef890c542955faca805a",
+          "size": 1030,
+          "turn_id": "01a287be-220a-71ee-8b47-853119c5dfdd"
+        },
+        {
+          "artifact_revision_id": "revision_65c1ce0dfd601c2a0a48b43f",
+          "produced_at": "2026-12-18T14:07:51+08:00",
+          "sha256": "097d959c73fa24940bbad0a7ecc41ec7a6afaedc6ec1fe193bee57bf51548818",
+          "size": 1616,
+          "turn_id": "01a287be-220a-71ee-8b47-853119c5dfdd"
+        },
+        {
+          "artifact_revision_id": "revision_f29fa3f3657a9384f81f4904",
+          "produced_at": "2026-12-18T14:08:12+08:00",
+          "sha256": "37437bb7805a11440455974cbe0261dde2f91a180e983b63dead6646a0832072",
+          "size": 2068,
+          "turn_id": "01a287be-220a-71ee-8b47-853119c5dfdd"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_bfc21220eeba7ea969a151cc",
+      "current_revision_id": "revision_eeefb618c092acb5d6240516",
+      "filename": "BoolDownload.Android.csproj",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload.Android/BoolDownload.Android.csproj",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_eeefb618c092acb5d6240516",
+          "produced_at": "2026-12-18T11:51:40+08:00",
+          "sha256": "9cd06e19960494f9de06f336421ff03c8090620de16fe3fc8bcab1325785ea1f",
+          "size": 1055,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_d97fcb5b229d0d199d978f30",
+      "current_revision_id": "revision_8bd87112b344de5d578e42db",
+      "filename": "BoolDownload.iOS.csproj",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload.iOS/BoolDownload.iOS.csproj",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_8bd87112b344de5d578e42db",
+          "produced_at": "2026-12-18T11:51:40+08:00",
+          "sha256": "f1b5e135fd72abf92a199cd5fa7efec14223f543933178e1628f6645ee4a8adf",
+          "size": 496,
+          "turn_id": "01a28728-6b86-7499-a8d7-1f1e7bf83c8e"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_24a8ed3c77b34b35e7c7def9",
+      "current_revision_id": "revision_a06657698a17fc5179d9d37f",
+      "filename": "Program.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": ".box-agent-scratch/mt/Program.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_a06657698a17fc5179d9d37f",
+          "produced_at": "2026-12-18T12:01:50+08:00",
+          "sha256": "a0351ba6dea5d2cdb28a09e1e0a6fcfaabfe6912c13e6600e23d65d80edc3669",
+          "size": 389,
+          "turn_id": "01a2874f-410d-7666-b0d9-fabceb294673"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_4d0b9403d74fafd8320b25eb",
+      "current_revision_id": "revision_79db3531634ae6e6aad5d7a5",
+      "filename": "mt.csproj",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": ".box-agent-scratch/mt/mt.csproj",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_79db3531634ae6e6aad5d7a5",
+          "produced_at": "2026-12-18T12:02:15+08:00",
+          "sha256": "46f6e7648cfd70fb012340b5f01c5e692591ba50a182f54c2f4a0c2c71f49e09",
+          "size": 375,
+          "turn_id": "01a2874f-410d-7666-b0d9-fabceb294673"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_222c627fdae1338aa3545a54",
+      "current_revision_id": "revision_ae5756f1e5e44304fcdf6bb3",
+      "filename": "server.py",
+      "kind": "code",
+      "mime": "text/x-python",
+      "rel_path": ".box-agent-scratch/cfgtest/server.py",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_ae5756f1e5e44304fcdf6bb3",
+          "produced_at": "2026-12-18T12:03:19+08:00",
+          "sha256": "93fcd41e2b5edf93a9a4888f7bba39510b1027ad88317d95328e8fee2a97c190",
+          "size": 1837,
+          "turn_id": "01a2874f-410d-7666-b0d9-fabceb294673"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_9c7dd320f44c139f6fc0fceb",
+      "current_revision_id": "revision_5784f1becf56575c3ea7a184",
+      "filename": "CfgTest.csproj",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": ".box-agent-scratch/cfgtest/CfgTest.csproj",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_5784f1becf56575c3ea7a184",
+          "produced_at": "2026-12-18T12:03:20+08:00",
+          "sha256": "f50c36f6b147ed58cb7b4a0a3f7d5740c826647d2aeda90ccc347899f357c74a",
+          "size": 360,
+          "turn_id": "01a2874f-410d-7666-b0d9-fabceb294673"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_b49c62454c3c98aad23a3abf",
+      "current_revision_id": "revision_62598f2a337e01341f3c0d89",
+      "filename": "Program.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": ".box-agent-scratch/cfgtest/Program.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_62598f2a337e01341f3c0d89",
+          "produced_at": "2026-12-18T12:03:29+08:00",
+          "sha256": "f03e26f3aab7860672eb0234892c46fdee5b8907b439e3292759f112f2314f66",
+          "size": 1556,
+          "turn_id": "01a2874f-410d-7666-b0d9-fabceb294673"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_4df2d9784842a6a51f3f5cd7",
+      "current_revision_id": "revision_9c0a81b00c3f2ea3512c0138",
+      "filename": "MagnetLinkDownloadService.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload/Services/MagnetLinkDownloadService.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_9c0a81b00c3f2ea3512c0138",
+          "produced_at": "2026-12-18T12:12:36+08:00",
+          "sha256": "d15a47a7bbe8111d92bcc41b13474959ab2f7dd4a9aa80328bec9fbfda45fac9",
+          "size": 14261,
+          "turn_id": "01a2874f-410d-7666-b0d9-fabceb294673"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_1ba697b75c48b46d354a4834",
+      "current_revision_id": "revision_bde69ec52c739ac265ae3a66",
+      "filename": "TorrentDownloadService.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload/Services/TorrentDownloadService.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_bde69ec52c739ac265ae3a66",
+          "produced_at": "2026-12-18T12:12:36+08:00",
+          "sha256": "6d3cad55c7bb6944bc21612d65ce29decd1067e5cb90e603e674f9a438a5ace7",
+          "size": 10489,
+          "turn_id": "01a2874f-410d-7666-b0d9-fabceb294673"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_f7809830c3971fbc6a8afcb4",
+      "current_revision_id": "revision_56dda8e67d047b2f022cd695",
+      "filename": "ChangelogProvider.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": "BoolDownload/Services/ChangelogProvider.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_a9c34efbe6279705cb15108a",
+          "produced_at": "2026-12-18T14:02:41+08:00",
+          "sha256": "668d1800d42c91a867578b621c398d20ce0bd798df1035be53940a36ddb37b20",
+          "size": 1405,
+          "turn_id": "01a287be-220a-71ee-8b47-853119c5dfdd"
+        },
+        {
+          "artifact_revision_id": "revision_56dda8e67d047b2f022cd695",
+          "produced_at": "2026-12-18T14:03:24+08:00",
+          "sha256": "c5d6b59e46d8c39f050020b3fe5316fcb6751a6cd37261f205d1da9e605b7d46",
+          "size": 1903,
+          "turn_id": "01a287be-220a-71ee-8b47-853119c5dfdd"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_e20a0b204ce299f47b8a4fd0",
+      "current_revision_id": "revision_32fadc23a72667ad7faba0af",
+      "filename": "changelog.txt",
+      "kind": "document",
+      "mime": "text/plain",
+      "rel_path": "BoolDownload/Assets/changelog.txt",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_32fadc23a72667ad7faba0af",
+          "produced_at": "2026-12-18T14:02:55+08:00",
+          "sha256": "87a65e60c499d285d87de0354150920147644850edcd7f12c80c861f2f8bd7ae",
+          "size": 2515,
+          "turn_id": "01a287be-220a-71ee-8b47-853119c5dfdd"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_98a70353050bba2489e94a21",
+      "current_revision_id": "revision_0775889f223d8bfd22f13ade",
+      "filename": "changelog.en.txt",
+      "kind": "document",
+      "mime": "text/plain",
+      "rel_path": "BoolDownload/Assets/changelog.en.txt",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_0775889f223d8bfd22f13ade",
+          "produced_at": "2026-12-18T14:03:09+08:00",
+          "sha256": "dc633e19a528e33539a148c9e455e399885291098c605ddcac08aa499b52168a",
+          "size": 2428,
+          "turn_id": "01a287be-220a-71ee-8b47-853119c5dfdd"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_f000801fd288bd06fe37960e",
+      "current_revision_id": "revision_199effabf25cf98862993e51",
+      "filename": "Program.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": ".box-agent-scratch/rescheck/Program.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_4d6f554ce23bdfc93ddb1886",
+          "produced_at": "2026-12-18T14:05:37+08:00",
+          "sha256": "074395b664f1fcfff7b09a1b1fc614e283e25de5d1782811376e0678b026d225",
+          "size": 718,
+          "turn_id": "01a287be-220a-71ee-8b47-853119c5dfdd"
+        },
+        {
+          "artifact_revision_id": "revision_199effabf25cf98862993e51",
+          "produced_at": "2026-12-18T14:05:47+08:00",
+          "sha256": "e3aa94e881e46ee39a35ee22ce77ba3011b486cd4b93361d93f3c6fce4906d6a",
+          "size": 881,
+          "turn_id": "01a287be-220a-71ee-8b47-853119c5dfdd"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_b38f4d53c5dab3ef7652839a",
+      "current_revision_id": "revision_e700e98e08d9fc16ac7f5089",
+      "filename": "rescheck.csproj",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": ".box-agent-scratch/rescheck/rescheck.csproj",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_e700e98e08d9fc16ac7f5089",
+          "produced_at": "2026-12-18T14:05:38+08:00",
+          "sha256": "b06486adfe4eb4f804d034605f659cc3a19f9c275a78abfe974da9b015cba1d8",
+          "size": 269,
+          "turn_id": "01a287be-220a-71ee-8b47-853119c5dfdd"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_d8a9328be409d30b84f54fd9",
+      "current_revision_id": "revision_451f7fadcc9b7b10e776355f",
+      "filename": "Program.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": ".box-agent-scratch/avprobe/Program.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_451f7fadcc9b7b10e776355f",
+          "produced_at": "2026-12-18T14:06:57+08:00",
+          "sha256": "b2fd63509cc4724afc04fb472430d18822ccd67ca90049dc209a0aed6ee5d685",
+          "size": 2007,
+          "turn_id": "01a287be-220a-71ee-8b47-853119c5dfdd"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_0fd530e9cd95de19d1047486",
+      "current_revision_id": "revision_62d7e82af4f0b2930a973842",
+      "filename": "Program.cs",
+      "kind": "file",
+      "mime": "application/octet-stream",
+      "rel_path": ".box-agent-scratch/appprobe/Program.cs",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_f6b7dbbd3983f1196ea59533",
+          "produced_at": "2026-12-18T14:08:47+08:00",
+          "sha256": "e52319b05156198b35b9b90dc8bf34c1cbaaac5d95cfdfae3f973a72fe9afd0a",
+          "size": 1301,
+          "turn_id": "01a287be-220a-71ee-8b47-853119c5dfdd"
+        },
+        {
+          "artifact_revision_id": "revision_c140d3f68a5f51ee6a2abb90",
+          "produced_at": "2026-12-18T14:11:53+08:00",
+          "sha256": "cb68f41b045b2f804514970f2940b906173a56cdd60e68de45967730d193d7cd",
+          "size": 1450,
+          "turn_id": "01a287be-220a-71ee-8b47-853119c5dfdd"
+        },
+        {
+          "artifact_revision_id": "revision_1036c05281d3a1aad418a7ef",
+          "produced_at": "2026-12-18T14:12:37+08:00",
+          "sha256": "77b7045bbf7b3e2156b29356a03fdc1d0d7e2f0ccd7dfb9ddf369d1047c35c89",
+          "size": 2246,
+          "turn_id": "01a287be-220a-71ee-8b47-853119c5dfdd"
+        },
+        {
+          "artifact_revision_id": "revision_62d7e82af4f0b2930a973842",
+          "produced_at": "2026-12-18T14:24:06+08:00",
+          "sha256": "abf728202c9b14f3a696b0ff6e528b8e9e3fee2529e9bb0b6505e1c55d3a1c02",
+          "size": 1560,
+          "turn_id": "01a287d1-a3aa-766c-8110-0d693c11f2c3"
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-18T02:58:56.870271+00:00",
+  "current_turn_id": "01a287d1-a3aa-766c-8110-0d693c11f2c3",
+  "execution_status": "completed",
+  "schema_version": 3,
+  "session_id": "01a28716-a02c-73b9-8af1-d78ad47405aa",
+  "task_id": "796ca767-5c1d-4e7d-bda9-c2a52cad1a5f",
+  "updated_at": "2026-12-18T06:25:34.739137+00:00"
+}

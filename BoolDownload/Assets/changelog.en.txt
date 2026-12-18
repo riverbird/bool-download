@@ -1,0 +1,60 @@
+BoolDownload
+============
+A cross-platform download manager built on Avalonia 12, integrating the Xunlei Open Download SDK
+with multi-channel resumable downloads.
+
+
+2026-12-18 v1.5.0
+-----------------
+- Added: lightweight LightDl engine with multi-threaded chunked downloads and resume.
+- Added: download log panel that records and shows per-task details for every engine.
+- Added: draggable splitter between the task list and the log to resize the log panel.
+- Added: thunder:// links can only use the Xunlei download engine.
+- Improved: connection, buffer, timeout and retry settings of every download engine.
+- Improved: deleting a task and its files now also removes that task's log.
+- Fixed: right-click "Redownload" on completed tasks did nothing.
+- Fixed: release notes are now read from Assets/changelog.txt.
+
+
+2026-10-24 v1.4.0
+-----------------
+- Improved: added a redownload option to the task context menu.
+- Improved: the new download dialog preloads the clipboard content.
+- Improved: per-task download speed is displayed.
+- Improved: further refined the Fluent Design look.
+- Improved: added Chinese/English language switching.
+
+
+2026-09-15 v1.3.0
+-----------------
+- Added: check for updates;
+- Improved: switched the UI to Fluent Design;
+- Improved: magnet link downloads;
+- Fixed: occasional failure when deleting a magnet entry and its files;
+
+
+2026-08-25 v1.2.0
+-----------------
+- Added: torrent (BT) downloads;
+- Added: SourceForge/Github file accelerator in the Tools menu;
+- Added: dark/light theme switching;
+- Improved: right-click the download list to copy a link;
+- Improved: completed downloads are sorted newest first.
+
+
+2026-08-21 v1.1.0
+-----------------
+- Added: thunder:// protocol downloads;
+- Added: magnet link downloads with create, pause, resume, delete and resume support;
+- Added: engine switching between native (HttpClient/Downloader) and Xunlei;
+- Improved: customizable download folder;
+- Improved: delete / delete-and-remove-files / recycle bin behaviour;
+- Improved: completed downloads can be opened directly.
+
+
+2026-08-19 v1.0.0
+-----------------
+- Built the main UI: menu bar, status sidebar, download list (DataGrid) and toolbar.
+- Added the "New download" dialog with link, file name, save location and max connections.
+- Integrated the Xunlei Open Download SDK for creating, starting, pausing, deleting and polling tasks.
+- The sidebar categories filter downloads by status.

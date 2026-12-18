@@ -40,9 +40,17 @@ internal static class MonoTorrentEngine
             MaximumDownloadRate = 0,
             MaximumUploadRate = 0,
 
-            // 连接数上限
-            MaximumConnections = 500,
-            MaximumHalfOpenConnections = 50,
+            // 连接数上限：BT 靠更多 peer 提升吞吐，但同时握手过多会拖垮路由器。
+            MaximumConnections = 800,
+            MaximumHalfOpenConnections = 100,
+
+            // 连接与请求超时：默认偏短，公网 peer 握手较慢，放宽一些减少误判掉线。
+            ConnectionTimeout = TimeSpan.FromSeconds(45),
+            StaleRequestTimeout = TimeSpan.FromSeconds(60),
+
+            // 磁盘读写限速设为 0（不限速），依靠下面的缓存吸收随机写。
+            MaximumDiskReadRate = 0,
+            MaximumDiskWriteRate = 0,
 
             // UPnP/NAT-PMP 自动端口映射（比手动映射方便，但不如手动可靠）
             AllowPortForwarding = true,
@@ -64,8 +72,12 @@ internal static class MonoTorrentEngine
                 EncryptionType.PlainText,
             },
 
-            // 写入缓存：缓解机械硬盘随机写入瓶颈（约 10 MB）
-            DiskCacheBytes = 10 * 1024 * 1024,
+            // 写入缓存：缓解机械硬盘随机写入瓶颈（约 64 MB，过大反而容易在断电时丢更多数据）
+            DiskCacheBytes = 64 * 1024 * 1024,
+
+            // 使用 .!ut 风格的部分文件写入，避免未完成文件被误当作完整文件。
+            UsePartialFiles = true,
+            MaximumOpenFiles = 256,
         }.ToSettings();
 
         return new ClientEngine(settings);

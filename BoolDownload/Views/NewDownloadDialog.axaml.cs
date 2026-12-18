@@ -1,6 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
+using Avalonia.VisualTree;
 using BoolDownload.Services;
 using BoolDownload.ViewModels;
 using System;
@@ -15,6 +16,42 @@ public partial class NewDownloadDialog : Window
     public NewDownloadDialog()
     {
         InitializeComponent();
+
+        // 下拉列表项创建后按引擎可用性禁用（thunder:// 链接下仅迅雷可用），
+        // 保留 Fluent 主题的默认容器样式，只叠加“禁用”状态。
+        EngineCombo.ContainerPrepared += OnEngineContainerPrepared;
+        DataContextChanged += OnViewModelChanged;
+    }
+
+    private void OnViewModelChanged(object? sender, EventArgs e)
+    {
+        if (DataContext is NewDownloadViewModel vm)
+            vm.EngineAvailabilityChanged += OnEngineAvailabilityChanged;
+    }
+
+    /// <summary>链接切换为/退出 thunder:// 时，立即刷新所有下拉项的可点击状态。</summary>
+    private void OnEngineAvailabilityChanged(object? sender, EventArgs e)
+    {
+        if (EngineCombo.GetVisualDescendants().OfType<ComboBoxItem>() is IEnumerable<ComboBoxItem> items)
+        {
+            foreach (var item in items)
+                SyncItemEnabled(item);
+        }
+    }
+
+    private void OnEngineContainerPrepared(object? sender, ContainerPreparedEventArgs e)
+    {
+        if (e.Container is not ComboBoxItem item) return;
+
+        // 容器复用时 DataContext 会随后设置，这里两种时机都覆盖。
+        item.DataContextChanged += (_, _) => SyncItemEnabled(item);
+        SyncItemEnabled(item);
+    }
+
+    private static void SyncItemEnabled(ComboBoxItem item)
+    {
+        if (item.DataContext is DownloadEngineOption option)
+            item.IsEnabled = option.IsAvailable;
     }
 
     private void OnOk(object? sender, RoutedEventArgs e)

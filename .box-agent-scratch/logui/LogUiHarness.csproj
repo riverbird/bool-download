@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <EnableDefaultAvaloniaItems>false</EnableDefaultAvaloniaItems>
+    <RootNamespace>BoolDownload.Harness</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Headless" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Skia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="FluentIcons.Avalonia" Version="2.1.345" />
+    <PackageReference Include="FluentIcons.Resources.Avalonia" Version="2.1.345" />
+    <PackageReference Include="LightDl" Version="0.4.7" />
+    <PackageReference Include="Serilog" Version="4.4.2" />
+    <PackageReference Include="Downloader" Version="7.1.0" />
+    <PackageReference Include="MonoTorrent" Version="3.0.2" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+    <PackageReference Include="Xunlei.Open.DlSdk" Version="1.0.3" />
+    <PackageReference Include="Xunlei.Open.DlSdk.Native.win-x64" Version="1.0.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="..\..\BoolDownload\**\*.cs" LinkBase="Shared" Exclude="..\..\BoolDownload\obj\**;..\..\BoolDownload\bin\**" />
+    <AvaloniaXaml Include="..\..\BoolDownload\App.axaml" Link="Shared\App.axaml" />
+    <AvaloniaXaml Include="..\..\BoolDownload\Views\**\*.axaml" LinkBase="Shared\Views" />
+    <AvaloniaXaml Include="..\..\BoolDownload\Views\**\*.axaml.cs" LinkBase="Shared\ViewsGenerated" Exclude="..\..\BoolDownload\obj\**" />
+    <AvaloniaResource Include="..\..\BoolDownload\Assets\**" LinkBase="Assets" />
+  </ItemGroup>
+</Project>

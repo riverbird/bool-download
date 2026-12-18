@@ -19,8 +19,10 @@
     <PackageVersion Include="Downloader" Version="7.1.0" />
     <PackageVersion Include="FluentIcons.Avalonia" Version="2.1.345" />
     <PackageVersion Include="FluentIcons.Resources.Avalonia" Version="2.1.345" />
+    <PackageVersion Include="LightDl" Version="0.4.7" />
     <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.1" />
     <PackageVersion Include="MonoTorrent" Version="3.0.2" />
+    <PackageVersion Include="Serilog" Version="4.4.2" />
     <PackageVersion Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.0.1.15" />
     <PackageVersion Include="Xunlei.Open.DlSdk" Version="1.0.3" />
     <PackageVersion Include="Xunlei.Open.DlSdk.Native.linux-x64" Version="1.0.3" />

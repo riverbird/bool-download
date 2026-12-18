@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:BoolDownload.ViewModels"
              xmlns:ic="using:FluentIcons.Avalonia"
+             xmlns:svc="using:BoolDownload.Services"
              mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
              NavigationPage.HasNavigationBar="False"
              x:Name="Root"
@@ -165,7 +166,14 @@
             </Border>
 
             <!-- 右侧内容区域 -->
-            <Grid Grid.Column="1" RowDefinitions="Auto,*">
+            <!-- 列表与日志行都设置最小高度，拖动分隔条时二者始终可见 -->
+            <Grid Grid.Column="1" x:Name="ContentGrid">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" MinHeight="96" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
                 <!-- 工具栏：Windows 11 命令栏 -->
                 <Border Grid.Row="0" Padding="24,12,24,4" Background="Transparent">
                     <StackPanel Orientation="Horizontal" Spacing="4">
@@ -246,7 +254,7 @@
 
                 <!-- 下载列表：Windows 11 卡片容器 -->
                 <Border Grid.Row="1"
-                        Margin="24,12,24,24"
+                        Margin="24,12,24,4"
                         CornerRadius="8"
                         Background="{DynamicResource CardBackgroundBrush}"
                         BorderBrush="{DynamicResource DividerBrush}"
@@ -254,7 +262,7 @@
                         ClipToBounds="True">
                     <DataGrid x:Name="DownloadGrid"
                               ItemsSource="{Binding FilteredItems}"
-                              SelectedItem="{Binding SelectedItem}"
+                              SelectedItem="{Binding SelectedItem, Mode=OneTime}"
                               AutoGenerateColumns="False"
                               IsReadOnly="True"
                               CanUserSortColumns="True"
@@ -340,7 +348,188 @@
                         </DataGrid.Columns>
                     </DataGrid>
                 </Border>
+
+                <!-- 拖放条：位于任务列表与下载日志之间，上下拖动可改变日志面板高度 -->
+                <Grid Grid.Row="2"
+                      x:Name="LogSplitter"
+                      Height="10"
+                      Margin="24,0,24,0"
+                      Background="Transparent"
+                      Cursor="SizeNorthSouth"
+                      ToolTip.Tip="{DynamicResource Loc_Log_SplitterTip}"
+                      PointerPressed="OnSplitterPointerPressed"
+                      PointerMoved="OnSplitterPointerMoved"
+                      PointerReleased="OnSplitterPointerReleased"
+                      PointerCaptureLost="OnSplitterCaptureLost">
+                    <Border Height="3"
+                            Width="64"
+                            CornerRadius="1.5"
+                            Background="{DynamicResource MutedTextBrush}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            PointerPressed="OnSplitterPointerPressed" />
+                </Grid>
+
+                <!-- 下载日志：位于任务列表下方，默认收缩在底部，点击展开、点击标题栏收起 -->
+                <Border x:Name="LogPanel"
+                        Grid.Row="3"
+                        Margin="24,0,24,24"
+                        CornerRadius="8"
+                        Background="{DynamicResource CardBackgroundBrush}"
+                        BorderBrush="{DynamicResource DividerBrush}"
+                        BorderThickness="1"
+                        ClipToBounds="True"
+                        MinHeight="40">
+                    <Grid RowDefinitions="40,*">
+                        <!-- 标题栏：整条可点击；展开状态再次点击即收起，展开按钮只负责展开 -->
+                        <Button Grid.Row="0"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Padding="0"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch"
+                                Command="{Binding CollapseLogCommand}"
+                                IsVisible="{Binding IsLogExpanded}"
+                                AutomationProperties.Name="{DynamicResource Loc_Log_Collapse}"
+                                ToolTip.Tip="{DynamicResource Loc_Log_Collapse}">
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="16,0,12,0">
+                                <ic:FluentIcon Grid.Column="0"
+                                               Icon="DocumentBulletList"
+                                               IconVariant="Regular"
+                                               FontSize="15"
+                                               Foreground="{DynamicResource MutedTextBrush}"
+                                               VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding LogPanelTitle}"
+                                           FontSize="13"
+                                           FontWeight="SemiBold"
+                                           TextTrimming="CharacterEllipsis"
+                                           VerticalAlignment="Center"
+                                           Margin="8,0,0,0" />
+                                <TextBlock Grid.Column="2"
+                                           Text="{Binding LogCountText}"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource MutedTextBrush}"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,8,0" />
+                                <ic:FluentIcon Grid.Column="3"
+                                               Icon="ChevronDown"
+                                               IconVariant="Regular"
+                                               FontSize="12"
+                                               Foreground="{DynamicResource MutedTextBrush}"
+                                               VerticalAlignment="Center" />
+                            </Grid>
+                        </Button>
+
+                        <Button Grid.Row="0"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Padding="0"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch"
+                                Command="{Binding ExpandLogCommand}"
+                                IsVisible="{Binding !IsLogExpanded}"
+                                AutomationProperties.Name="{DynamicResource Loc_Log_Expand}"
+                                ToolTip.Tip="{DynamicResource Loc_Log_Expand}">
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="16,0,12,0">
+                                <ic:FluentIcon Grid.Column="0"
+                                               Icon="DocumentBulletList"
+                                               IconVariant="Regular"
+                                               FontSize="15"
+                                               Foreground="{DynamicResource MutedTextBrush}"
+                                               VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding LogPanelTitle}"
+                                           FontSize="13"
+                                           FontWeight="SemiBold"
+                                           TextTrimming="CharacterEllipsis"
+                                           VerticalAlignment="Center"
+                                           Margin="8,0,0,0" />
+                                <TextBlock Grid.Column="2"
+                                           Text="{Binding LogCountText}"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource MutedTextBrush}"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,8,0" />
+                                <ic:FluentIcon Grid.Column="3"
+                                               Icon="ChevronUp"
+                                               IconVariant="Regular"
+                                               FontSize="12"
+                                               Foreground="{DynamicResource MutedTextBrush}"
+                                               VerticalAlignment="Center" />
+                            </Grid>
+                        </Button>
+
+                        <!-- 日志内容：默认不占空间，展开后填充剩余高度 -->
+                        <Grid Grid.Row="1" RowDefinitions="*,Auto" IsVisible="{Binding IsLogExpanded}">
+                            <TextBlock Grid.Row="0"
+                                       Text="{DynamicResource Loc_Log_Empty}"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource MutedTextBrush}"
+                                       Margin="16,12"
+                                       TextWrapping="Wrap"
+                                       VerticalAlignment="Top"
+                                       IsVisible="{Binding !HasSelectedTaskLog}" />
+
+                            <ListBox Grid.Row="0"
+                                     x:Name="LogList"
+                                     ItemsSource="{Binding SelectedTaskLog.Entries}"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Padding="8,4"
+                                     FontFamily="Cascadia Mono,Consolas,SimSun,monospace"
+                                     FontSize="12"
+                                     IsVisible="{Binding HasSelectedTaskLog}"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                <ListBox.Styles>
+                                    <Style Selector="ListBoxItem">
+                                        <Setter Property="MinHeight" Value="0" />
+                                        <Setter Property="Padding" Value="6,2" />
+                                    </Style>
+                                </ListBox.Styles>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate DataType="svc:DownloadLogEntry">
+                                        <TextBlock Text="{Binding DisplayText}"
+                                                   Foreground="{Binding Foreground}"
+                                                   TextWrapping="Wrap"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   ToolTip.Tip="{Binding FullText}" />
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+
+                            <!-- 底部操作条 -->
+                            <Border Grid.Row="1"
+                                    BorderBrush="{DynamicResource DividerBrush}"
+                                    BorderThickness="0,1,0,0"
+                                    Padding="12,4">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="4">
+                                    <Button Classes="tool"
+                                            Command="{Binding CopyLogCommand}"
+                                            IsVisible="{Binding HasSelectedTaskLog}"
+                                            AutomationProperties.Name="{DynamicResource Loc_Log_Copy}">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <ic:FluentIcon Icon="Copy" IconVariant="Regular" FontSize="14" VerticalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc_Log_Copy}" FontSize="12" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Classes="tool"
+                                            Command="{Binding ClearLogCommand}"
+                                            IsVisible="{Binding HasSelectedTaskLog}"
+                                            AutomationProperties.Name="{DynamicResource Loc_Log_Clear}">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <ic:FluentIcon Icon="Delete" IconVariant="Regular" FontSize="14" VerticalAlignment="Center" />
+                                            <TextBlock Text="{DynamicResource Loc_Log_Clear}" FontSize="12" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Border>
             </Grid>
+
         </Grid>
     </DockPanel>
 </ContentPage>

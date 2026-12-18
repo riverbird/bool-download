@@ -6,6 +6,8 @@
         SizeToContent="Height"
         WindowStartupLocation="CenterOwner"
         CanResize="False"
+        CanMinimize="False"
+        CanMaximize="False"
         Background="{DynamicResource DialogBackgroundBrush}">
 
     <Window.Styles>
