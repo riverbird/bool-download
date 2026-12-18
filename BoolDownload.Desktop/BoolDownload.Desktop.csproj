@@ -14,6 +14,12 @@
         <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
         <ApplicationIcon>../BoolDownload/Assets/avalonia-logo.ico</ApplicationIcon>
         <Nullable>enable</Nullable>
+	 <!-- 剥离调试符号，减小体积并加快链接速度 -->
+  	<StripSymbols>true</StripSymbols>
+  	<DebugType>none</DebugType>
+  	<DebugSymbols>false</DebugSymbols>
+	 <!-- 优先优化执行速度，减少编译期的优化耗时 -->
+  	<IlcOptimizationPreference>Speed</IlcOptimizationPreference>
         <Version>1.5.0</Version>
         <!-- 第三方库(Avalonia.Controls.DataGrid、Mono.Nat)自带的裁剪/AOT 汇总警告，
              源码不在本项目内无法修复；本项目的 IL2026/IL3050 已通过源生成 JSON 与显式 ViewLocator 消除。 -->
