@@ -1,6 +1,6 @@
 # BoolDownload
 
-基于 **Avalonia 12** + **.NET 10** 构建的跨平台下载管理工具，采用 **Fluent Design** 风格界面，集成迅雷开放下载引擎（Xunlei Open Download SDK）与 MonoTorrent，支持 HTTP/FTP 直链、迅雷链接、磁力链接和 Torrent 种子等多种下载渠道，全部任务支持断点续传。
+基于 **Avalonia 12** + **.NET 11** 构建的跨平台下载管理工具，采用 **Fluent Design** 风格界面，集成迅雷开放下载引擎（Xunlei Open Download SDK）与 MonoTorrent，支持 HTTP/FTP 直链、迅雷链接、磁力链接和 Torrent 种子等多种下载渠道，全部任务支持断点续传。
 
 ## 功能特性
 
@@ -19,7 +19,7 @@
 | 类别 | 技术 |
 | --- | --- |
 | UI 框架 | Avalonia 12 (Fluent Theme + FluentIcons) |
-| 运行时 | .NET 10 |
+| 运行时 | .NET 11 |
 | MVVM | CommunityToolkit.Mvvm |
 | 下载引擎 | Xunlei Open Download SDK、Downloader、MonoTorrent |
 
@@ -35,7 +35,7 @@
 
 ### 环境要求
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- [.NET 11 SDK](https://dotnet.microsoft.com/download)
 - [Avalonia VS Code 扩展](https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.vscode-avalonia)（可选，用于 XAML 预览）
 
 ### 编译运行
